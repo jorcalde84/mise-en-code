@@ -20,6 +20,14 @@ This release adds what happens after a recipe is written: cooking it, timing it,
 - **Critical path** marks the longest chain of steps, on the algorithm and on the timeline. Every other step says how long it can wait.
 - **Total time and hands-on time now come from this plan**, so they allow for what can overlap and what can't. Many totals are shorter than before.
 
+- On a phone the timeline is a list, and each line names its lane.
+
+## Recipe page
+
+- **What the recipe yields** now sits beside the servings and follows them. If an ingredient that matters has no known weight, such as one green papaya, the figure is left out there and the card says what is missing.
+- **Long notes fold.** On a laptop, the first step now shows without scrolling on all 57 recipes. The Italian meringue used to start 3,900 pixels down the page.
+- Eggs with no stated size are weighed as large ones. The Scrambled Eggs used to count as 45 g, because the eggs were missing.
+
 ## Modernist card
 
 - **Choose the ingredient everything is measured against.** The choice is kept with the recipe. Until you choose, it is still the heaviest solid.
@@ -29,6 +37,7 @@ This release adds what happens after a recipe is written: cooking it, timing it,
 ## Library
 
 - **Sort** by recently edited or last cooked, besides the three orders you had.
+- **Search** reads the descriptions too. Those matches come after the ones in names, tags and ingredients.
 - **Filter** by drafts, needs checking, not cooked yet, or tag. A tag finds every spelling of itself, so "chilean" also finds "chilena".
 - **Bin.** A deleted recipe waits 30 days on that device, also when another device deleted it.
 - **Tidy up** finds typing slips, tags that mean the same, own ingredients entered twice or filed in the wrong place, and amounts that look odd. Nothing changes until you accept it, and Undo takes it back.
@@ -38,6 +47,8 @@ This release adds what happens after a recipe is written: cooking it, timing it,
 - **New** offers an empty recipe, four shapes to fill in, a copy of one of yours, a pasted recipe or a file.
 - **"Recently used"** sits at the top of the ingredient, method and tool lists.
 - **A typed line that opens with "then"** starts a step of its own after the one you are on.
+- **Move a step without dragging:** a menu in the step's panel, or Alt with the arrow keys.
+- **The ingredient, method and tool search** says when one of the other lists has what you typed.
 - **Tooltips** show shortcuts, appear on keyboard focus, and on a long press where there is no mouse.
 
 ## Planner
@@ -57,7 +68,7 @@ This release adds what happens after a recipe is written: cooking it, timing it,
 
 ## How this was checked
 
-- 211 automated checks in the browser: builder (79), planner (20), library tools (48), Cook Mode (36) and the earlier behaviours, such as sync, guests and offline (28).
+- 233 automated checks in the browser: builder (79), planner (20), library tools (48), Cook Mode (36), recipe page and moving steps (22), and the earlier behaviours, such as sync, guests and offline (28).
 - All 57 recipes went through Cook Mode, step by step, in three languages.
 - The plan of all 57 recipes, 438 steps: nothing starts before what it needs, and one cook never has two things in hand.
 - 54 typed lines in three languages, 16 tests of the rules that merge two devices, and every recipe drawn at three widths.
