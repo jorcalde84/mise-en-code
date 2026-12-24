@@ -1,3 +1,17 @@
+# Changes: several photos of a dish (24 December 2026)
+
+- **36 recipes now show their dish**, 28 more than before, and nine of them have two or three photos.
+- **Point at a card and its photos follow one another.** The next one pours down over the last with a wide soft edge, about every three seconds, and the glass under the words takes its colours. The words never move. Move away and the card goes back to its first photo, even from the middle of a change. After three rounds it rests.
+- **On a phone or tablet, swipe the photo.** The next one follows your finger, and falls back if you let go early.
+- **The recipe opens on the photo you were looking at.** There, a click, a tap, a swipe or the Enter key shows the next one.
+- A small counter in the corner has one mark per photo. The long one fills until the next photo comes.
+- **An open card now frames the whole dish** in the part above the words, instead of a close-up of its middle.
+- The second and later photos are fetched only when someone points at the card or touches it, and a photo is never shown before it has arrived. With "reduce motion" on, nothing plays by itself and photos change with a plain fade.
+- **Adding one is easier:** name the picture like the first with a 2, 3 or 4 after it, and `photos.py` picks it up.
+- **How this was checked:** 52 new checks with mouse, keyboard, finger, a slow line, missing files and "reduce motion", all the earlier ones, and the same cards in WebKit, the engine Safari uses. The words keep a contrast of at least 4.8 to 1 on all 46 photos, light and dark. A change holds 60 frames a second, with an occasional slower frame. The page starts as fast as before.
+
+---
+
 # Changes: photo cards (24 December 2026)
 
 - **Eight recipes now show their dish.** At rest the photo melts into the small timeline. Point at the card and the timeline fades while the photo opens to fill it. The words stay where they are, on glass tinted by the photo itself, dark in the dark theme.

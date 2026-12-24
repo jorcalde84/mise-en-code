@@ -31,7 +31,7 @@ GitHub Pages serves the `main` branch as it is, so the `index.html` in this repo
 
 ## Adding a recipe photo
 
-Name the picture like the recipe, add its line to the list at the top of `photos.py` (the recipe's id and where the dish is in the picture), then:
+**Another photo of a dish that has one:** give it the same name with the next number, such as `cazuela coccion lenta 3.jpg`. **The first photo of a dish:** also add its name and the recipe's id to the list at the top of `photos.py`. Then:
 
 ```sh
 pip install pillow                      # once
@@ -39,7 +39,9 @@ python3 photos.py "folder of pictures"  # writes photos/ and the table in index.
 node build.mjs
 ```
 
-Only use pictures you took or are allowed to publish: this repo and the site are public.
+The script frames a new picture on its centre. If the dish sits elsewhere, say where in the second list in `photos.py`, which can also crop a picture or leave it out.
+
+This repo and the site are public, and a picture stays in the repo's history even after it is removed. Only add pictures you took or are allowed to publish, and check who is in them.
 
 ## How sync works now
 
