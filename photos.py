@@ -1,17 +1,20 @@
 """Recipe photos.   python3 photos.py <folder of pictures>      (needs: pip install pillow)
 
-Reads every picture whose name is listed below, writes two light copies of it to
-photos/, and updates the MEC_PHOTOS table in index.src.html. Then run build.mjs.
+Reads every picture in the folder, and in the folders inside it, writes two light
+copies of each to photos/, and updates the MEC_PHOTOS table in index.src.html.
+Then run build.mjs.
 
-More photos of a dish: name them "cazuela 2", "cazuela 3" and so on. They are
-picked up by themselves and shown in that order, the one without a number first.
+A picture finds its recipe by its name: call it like the recipe (accents and
+punctuation don't matter), or by one of the shorter names below. More photos of a
+dish: put 2, 3 and so on after the name. They are shown in that order, the one
+without a number first.
 
 This site and its files are public. Before adding a picture, look at who is in it.
 """
 import sys, pathlib, json, hashlib, io, base64, unicodedata, re
 from PIL import Image, ImageOps, ImageCms, ImageFilter
 
-# name of the picture, without its number or ending: the recipe's id
+# shorter names, without number or ending: the recipe's id
 WHO = {
     'reverse engineered pavlova': 'nposlv3u', 'classic roman carbonara': 'ylk9siou', 'cazuela coccion lenta': '127vfi2s',
     'bun bo xao': 'w0gjfq3j', 'creme brulee': '1cp93np5', 'pebre': 'wrglees3', 'carbonada': '8rr06994',
@@ -49,9 +52,7 @@ LOOK = {
     'torta tres leches': dict(at=(.52, .5)),
     'torta tres leches new': dict(at=(.5, .42), order=2),
     'torta tres leches new 2': None,
-    'torta tres leches 2': None,
     'pancitos dulces 2': dict(at=(.49, .5), crop=(.24, .515, .76, 1)),
-    'pancitos dulces 1': None,
     'pie limon': dict(at=(.5, .47)),
     'lomo saltado': dict(at=(.5, .55), open=(.5, .42)),
     'lomo saltado 2': dict(at=(.53, .45)),
@@ -82,6 +83,14 @@ LOOK = {
     'steak tartare 2': None,
     'salmorejo': dict(at=(.5, .44), crop=(.075, 0, .83, 1)),
     'chimichurri': dict(at=(.45, .5)),
+    'torta tres leches 3': None,
+    'base de pino chileno': dict(at=(.42, .4)),
+    'merengue italiano tradicional para reposteria de la katto': dict(at=(.48, .4)),
+    'pancitos dulces de la katto': dict(at=(.5, .5), crop=(.3, .645, .78, 1), order=3),
+    'salsa bolognesa adaptado de la katto sin la cajita de salsa de tomate malloa': dict(at=(.5, .48)),
+    'sofrito general para cocina chilena': dict(at=(.44, .5)),
+    'cola de mono de la pao': dict(at=(.55, .56)),
+    'scrambled eggs': dict(at=(.55, .47)),
 }
 HERE = pathlib.Path(__file__).resolve().parent
 OUT = HERE / 'photos'
@@ -128,28 +137,34 @@ def prepare(f, look):
 
 def main(folder):
     OUT.mkdir(exist_ok=True)
-    found = {}
-    for f in sorted(pathlib.Path(folder).iterdir()):
+    src = HERE / 'index.src.html'
+    s = src.read_text(encoding='utf-8')
+    # the recipes the app comes with, in their order
+    recipes = {rid: slug(json.loads(f'"{name}"')) for rid, name in re.findall(r'"recipeId":\s*"([a-z0-9]{8})",\s*"recipeName":\s*"((?:[^"\\]|\\.)*)"', s)}
+    by_name = {name: rid for rid, name in recipes.items()}
+    found, seen = {}, set()
+    for f in sorted(pathlib.Path(folder).rglob('*')):
         name = f.stem.lower().strip()
         if f.suffix.lower() not in ('.jpg', '.jpeg', '.png', '.webp'):
             continue
         base, number = re.match(r'(.*?)\s*(\d*)$', name).groups()
-        if base not in WHO:
-            print('no recipe listed for:', f.name)
-        elif LOOK.get(name, {}) is None:
+        rid, look = WHO.get(base) or by_name.get(slug(base)), LOOK.get(name, {})
+        if not rid:
+            print('no recipe called:', f.name)
+        elif look is None:
             print('left out on purpose:', f.name)
+        elif (rid, hashlib.sha1(f.read_bytes()).digest()) in seen:
+            print('same picture twice:', f.name)
         else:
-            look = LOOK.get(name, {})
-            found.setdefault(WHO[base], []).append((look.get('order', int(number or 1)), f, look))
+            seen.add((rid, hashlib.sha1(f.read_bytes()).digest()))
+            found.setdefault(rid, []).append((look.get('order', int(number or 1)), f, look))
     rows = []
-    for rid in dict.fromkeys(WHO.values()):
+    for rid in recipes:
         if rid in found:
             pictures = sorted(found[rid], key=lambda p: p[0])
             key = rid if rid[0].isalpha() else json.dumps(rid)
             rows.append(f"  {key}: [{', '.join(prepare(f, look) for _, f, look in pictures)}]")
             print('ready:', ', '.join(f.name for _, f, _ in pictures))
-    src = HERE / 'index.src.html'
-    s = src.read_text(encoding='utf-8')
     s, k = re.subn(r'const MEC_PHOTOS = \{.*?\n\};', lambda _: 'const MEC_PHOTOS = {\n' + ',\n'.join(rows) + '\n};', s, count=1, flags=re.S)
     assert k == 1, 'MEC_PHOTOS not found in index.src.html'
     src.write_text(s, encoding='utf-8')

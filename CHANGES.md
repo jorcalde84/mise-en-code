@@ -1,3 +1,14 @@
+# Changes: clearer arrows, six more dishes (25 December 2026)
+
+- **The arrows in the algorithm view stand out.** The lines are thicker and darker, the arrowheads are larger, and a small dot marks where each one starts. Arrows between lanes are the darkest, because that is where preparations meet. Against the background, the contrast went from 1.9:1 to 4.1:1 down a lane, and from 4.1:1 to 7.3:1 between lanes.
+- The same arrows are used in the recipe builder, in the dark theme and on a tablet. On a phone, the steps are now joined by real arrows instead of short plain lines.
+- The critical path and the green tracing under the mouse are heavier too, so they still lead.
+- **Six more recipes show their dish:** Base de Pino, Cola de Mono, Merengue Italiano, Salsa Bolognesa, Scrambled Eggs and Sofrito. Pancitos Dulces has a second photo. That makes 53 photos of 42 recipes.
+- **A new photo finds its recipe by its name.** Call the picture like the recipe and `photos.py` does the rest. It also looks in the folders inside the one you give it.
+- **How this was checked:** all 370 arrows of the 57 recipes at three widths. Every head has room and touches the step it points at, no line runs under another arrow's head or across a step. All the earlier checks passed again, and the arrows were also looked at in WebKit, the engine Safari uses.
+
+---
+
 # Changes: several photos of a dish (24 December 2026)
 
 - **36 recipes now show their dish**, 28 more than before, and nine of them have two or three photos.

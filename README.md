@@ -31,7 +31,7 @@ GitHub Pages serves the `main` branch as it is, so the `index.html` in this repo
 
 ## Adding a recipe photo
 
-**Another photo of a dish that has one:** give it the same name with the next number, such as `cazuela coccion lenta 3.jpg`. **The first photo of a dish:** also add its name and the recipe's id to the list at the top of `photos.py`. Then:
+Name the picture like the recipe, such as `Cola de Mono de la Pao.jpg`. Accents and punctuation don't matter. For more photos of a dish, add 2, 3 and so on after the name. Shorter names work too if you add them to the first list in `photos.py`. Then:
 
 ```sh
 pip install pillow                      # once
