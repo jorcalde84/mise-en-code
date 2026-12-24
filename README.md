@@ -39,7 +39,7 @@ python3 photos.py "folder of pictures"  # writes photos/ and the table in index.
 node build.mjs
 ```
 
-The script frames a new picture on its centre. If the dish sits elsewhere, say where in the second list in `photos.py`, which can also crop a picture or leave it out.
+The script frames a new picture on its centre. If the dish sits elsewhere, say where in the second list in `photos.py`, which can also crop a picture or leave it out. For a picture of people, give the area around their heads there, and the app frames them first.
 
 This repo and the site are public, and a picture stays in the repo's history even after it is removed. Only add pictures you took or are allowed to publish, and check who is in them.
 

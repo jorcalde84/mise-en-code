@@ -1,3 +1,13 @@
+# Changes: photos of people (25 December 2026)
+
+- **Photos of people are framed on the people.** The app keeps every head in view and above the words, on cards and on recipe pages, at any screen size. The food fades in below.
+- Seven photos are framed this way: Empanada, Pancitos Dulces (two), Pavlova, Pesto, Steak Tartar and Torta Tres Leches. That makes 56 photos of 42 recipes.
+- These photos also have a larger copy, so faces stay sharp on a tablet.
+- Search engines are asked not to list the site or its pictures.
+- **How this was checked:** the area around the heads in all seven photos at six screen sizes, and the earlier photo checks again.
+
+---
+
 # Changes: clearer arrows, six more dishes (25 December 2026)
 
 - **The arrows in the algorithm view stand out.** The lines are thicker and darker, the arrowheads are larger, and a small dot marks where each one starts. Arrows between lanes are the darkest, because that is where preparations meet. Against the background, the contrast went from 1.9:1 to 4.1:1 down a lane, and from 4.1:1 to 7.3:1 between lanes.

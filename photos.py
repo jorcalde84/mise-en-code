@@ -1,6 +1,6 @@
 """Recipe photos.   python3 photos.py <folder of pictures>      (needs: pip install pillow)
 
-Reads every picture in the folder, and in the folders inside it, writes two light
+Reads every picture in the folder, and in the folders inside it, writes light
 copies of each to photos/, and updates the MEC_PHOTOS table in index.src.html.
 Then run build.mjs.
 
@@ -31,11 +31,14 @@ WHO = {
 #   at     where the dish is: across, down
 #   open   what to centre when the card is open, if that is something else
 #   crop   use only this part: left, top, right, bottom
+#   people the area around the heads, for a picture of people, in place of at and open: left, top, right, bottom.
+#          The app keeps it in view and above the words.
+#   hide   blur this part until it can't be read: left, top, right, bottom
 #   order  its place, if not the number in its name
 #   None   leave this picture out
 LOOK = {
     'reverse engineered pavlova': dict(at=(.5, .52)),
-    'reverse engineered pavlova 2': dict(at=(.5, .55), crop=(.17, .54, .8, 1)),
+    'reverse engineered pavlova 2': dict(people=(.43, .06, .735, .54)),
     'classic roman carbonara': dict(at=(.45, .5)),
     'cazuela coccion lenta': dict(at=(.44, .47)),
     'cazuela coccion lenta 2': dict(at=(.49, .47)),
@@ -45,14 +48,14 @@ LOOK = {
     'pebre': dict(at=(.49, .5)),
     'carbonada': dict(at=(.5, .45)),
     'empanada pino chilena': dict(at=(.55, .5)),
-    'empanada pino chilena 2': None,
+    'empanada pino chilena 2': dict(people=(.335, .04, .925, .5)),
     'empanada pino chilena 3': dict(at=(.48, .46)),
     'empanada pino chilena 4': dict(at=(.52, .5)),
     'ragu alla bolognese': dict(at=(.52, .46)),
     'torta tres leches': dict(at=(.52, .5)),
     'torta tres leches new': dict(at=(.5, .42), order=2),
     'torta tres leches new 2': None,
-    'pancitos dulces 2': dict(at=(.49, .5), crop=(.24, .515, .76, 1)),
+    'pancitos dulces 2': dict(people=(.465, .13, .73, .53)),
     'pie limon': dict(at=(.5, .47)),
     'lomo saltado': dict(at=(.5, .55), open=(.5, .42)),
     'lomo saltado 2': dict(at=(.53, .45)),
@@ -66,7 +69,7 @@ LOOK = {
     'salsa pomodoro': dict(at=(.52, .46)),
     'pure de papas': dict(at=(.5, .45)),
     'pesto': dict(at=(.43, .47)),
-    'pesto2': dict(at=(.45, .48), crop=(.24, .41, .8, .98)),
+    'pesto2': dict(people=(.43, .05, .805, .4)),
     'pollo arvejado': dict(at=(.5, .58)),
     'papas al horno': dict(at=(.52, .49)),
     'salmon con sesamo y soya': dict(at=(.55, .47)),
@@ -80,13 +83,13 @@ LOOK = {
     'ensalada griega': dict(at=(.52, .42)),
     'cochinita-pibil': dict(at=(.5, .5)),
     'steak tartare': dict(at=(.5, .42)),
-    'steak tartare 2': None,
+    'steak tartare 2': dict(people=(.09, .055, 1.0, .35)),
     'salmorejo': dict(at=(.5, .44), crop=(.075, 0, .83, 1)),
     'chimichurri': dict(at=(.45, .5)),
-    'torta tres leches 3': None,
+    'torta tres leches 3': dict(people=(.352, .19, .8, .655)),
     'base de pino chileno': dict(at=(.42, .4)),
     'merengue italiano tradicional para reposteria de la katto': dict(at=(.48, .4)),
-    'pancitos dulces de la katto': dict(at=(.5, .5), crop=(.3, .645, .78, 1), order=3),
+    'pancitos dulces de la katto': dict(people=(.4, .195, .73, .53), hide=(.6325, .565, .667, .648), order=3),
     'salsa bolognesa adaptado de la katto sin la cajita de salsa de tomate malloa': dict(at=(.5, .48)),
     'sofrito general para cocina chilena': dict(at=(.44, .5)),
     'cola de mono de la pao': dict(at=(.55, .56)),
@@ -110,26 +113,44 @@ def srgb(im):
     return im.convert('RGB')
 
 
+def soften(im, part):
+    """The picture with one part blurred. The blur has a soft edge, so it doesn't show as a box."""
+    w, h = im.size
+    x0, y0, x1, y1 = [round(v * size) for v, size in zip(part, (w, h, w, h))]
+    m = 90
+    box = (x0 - m, y0 - m, x1 + m, y1 + m)
+    piece = im.crop(box)
+    mask = Image.new('L', piece.size, 0)
+    mask.paste(255, (m, m, m + x1 - x0, m + y1 - y0))
+    mask = mask.filter(ImageFilter.MaxFilter(17)).filter(ImageFilter.GaussianBlur(7))
+    im = im.copy()
+    im.paste(Image.composite(piece.filter(ImageFilter.GaussianBlur(26)), piece, mask), box[:2])
+    return im
+
+
 def prepare(f, look):
-    """Writes the two copies of one picture and returns its line for the table."""
+    """Writes the light copies of one picture and returns its line for the table."""
     raw = f.read_bytes()
     im = srgb(ImageOps.exif_transpose(Image.open(io.BytesIO(raw))))
     w, h = im.size
-    crop = look.get('crop')
+    crop, hide, people = look.get('crop'), look.get('hide'), look.get('people')
+    if hide:
+        im = soften(im, hide)
     if crop:
         im = im.crop((round(crop[0] * w), round(crop[1] * h), round(crop[2] * w), round(crop[3] * h)))
         w, h = im.size
     # the name carries a fingerprint of the picture, so a new picture is never confused with a saved old one
-    mark = hashlib.sha1(raw + (json.dumps(crop).encode() if crop else b'')).hexdigest()[:6]
+    mark = hashlib.sha1(raw + (json.dumps(crop).encode() if crop else b'') + (b'hide' + json.dumps(hide).encode() if hide else b'')).hexdigest()[:6]
     n = f'{slug(f.stem)}-{mark}'
-    for width in (720, 1280):
+    for width in (720, 1280, 1920) if people else (720, 1280):   # faces are shown larger
         small = im.resize((width, round(h * width / w)), Image.LANCZOS) if width < w else im
-        small.save(OUT / f'{n}-{width}.webp', 'WEBP', quality=80 if width == 720 else 78, method=6)
+        small.save(OUT / f'{n}-{width}.webp', 'WEBP', quality={720: 80, 1280: 78, 1920: 74}[width], method=6)
     tiny, b = im.resize((28, max(1, round(28 * h / w))), Image.LANCZOS).filter(ImageFilter.GaussianBlur(.8)), io.BytesIO()
     tiny.save(b, 'WEBP', quality=60, method=6)
     x, y = look.get('at', (.5, .5))
-    row = {'n': n, 'w': min(w, 1280), 'r': round(w / h, 3), 'x': x, 'y': y}
-    if look.get('open'):
+    row = {'n': n, 'w': min(w, 1280), 'r': round(w / h, 3)}
+    row.update({'b': list(people)} if people else {'x': x, 'y': y})
+    if look.get('open') and not people:
         row['u'], row['v'] = look['open']
     row['p'] = base64.b64encode(b.getvalue()).decode()
     return '{ ' + ', '.join(f'{k}: {json.dumps(v)}' for k, v in row.items()) + ' }'
