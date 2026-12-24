@@ -1,0 +1,199 @@
+# Changes: design release (24 December 2026)
+
+Every screen is redrawn, the recipe builder is rebuilt, and one engine now does all the measuring. Your recipes, plan, cards and sync are untouched: this release changes how they are shown and edited, not what is stored. It includes everything from the December update below.
+
+## The look
+
+- **Colour means heat.** The interface is neutral, with one green for buttons. On a recipe, blue, yellow, orange and red mean cold, gentle, hot and fierce, and always agree with the words beside them. Elsewhere, amber marks something missing or unsaved, and red means delete.
+- **One typeface instead of four.** Archivo, in nine sizes. A recipe page used 17 or 18 sizes; it now uses 6 or 7.
+- **Ingredients, amounts and instructions are 16 px or larger** on the recipe page, the Modernist card, the phone and the shopping list. The steps used 12 px and the card 11.5 px. The list you use in the shop is 22 px. Only the builder, and recipes with many lanes on a narrow screen, use 14 px.
+- **Every recipe has its own drawing:** lanes, length for time, colour for heat. It appears on the library card, at the top of the recipe and in the week plan.
+- **New icons** for methods and tools, drawn as one set.
+- **Light and dark** are both complete, and all text on the screens tested meets the AA contrast standard.
+
+## Reading a recipe
+
+- **The algorithm is on the first screen.** On a 1440 × 900 laptop, the first step used to start about 1,400 to 1,800 px down the page in five of the six recipes measured. It now starts between 505 and 770 px in all six.
+- **Connectors are redrawn.** Lines travel only in the gaps between steps. Lines that end at the same step join into one, with one arrowhead. Across all 57 recipes, none of the 370 lines crosses a step.
+- **Point at a step** to light up everything that feeds it and everything it feeds.
+- **Click a step** to open it beside the algorithm, with the full instruction, amounts, what it needs and where it goes next. The arrow keys move through the recipe.
+- **Time, steps, hottest point and leading flavours** sit under the title. The full flavour profile is at the end of the ingredients column.
+- **Lanes fit the screen.** Every lane can now be reached. The Empanada's first one couldn't be.
+- **The algorithm, the card, the PDF and the text copy number the steps the same way.** No step comes before one that feeds it.
+
+## Measurements
+
+- **A pinch is a pinch.** So are a dash, a drop and "to taste". They never become grams in the algorithm, the card, the PDF or the shopping list.
+- **An unknown weight is left blank.** About 25 other ingredients used to read "0 g" or "0%".
+- **A converted weight says so**, with "≈". What you wrote is always shown first.
+- **Formulas resolve to a real amount.** The Pavlova's caster sugar was missing from the card and the yield. It now shows 351 g.
+- **Percentages use a sensible reference.** It is never water or stock.
+- **Spoons and cups can match yours:** 15 ml and 240 ml, 15 ml and 250 ml, or the Australian 20 ml and 250 ml.
+- **The shopping list and the card read the recipe itself**, so they can't fall out of step with it.
+
+## The builder
+
+- **Same canvas as the recipe page.** What you build is what you cook from.
+- **Type to build.** "150 g egg white, whisk 3 min, then bake 110 °C 90 min" becomes two connected steps, with the ingredient, the times and the temperature in place. A comma keeps things on the same step; "then" (or >) starts the next. You see what each part was read as before you press Enter.
+- **It reads the way people write:** English, Spanish and French, "1 large onion, finely chopped", "una pizca de sal", "350F", "1 h 30", "25–30 min". Words it doesn't recognise go into the instruction, so nothing you type is lost.
+- **Paste an ingredient list** into the same bar and each line is read as an ingredient.
+- **Or click, or drag.** Choose something in the library and it goes on the selected step, or becomes a new one. Searching finds "harina" or "flour" whichever language the app is in, best match first.
+- **Names on offer.** A step without a name suggests one, such as "Whisk egg white". Publishing can name all of them at once.
+- **Connect steps** by dragging from the dot on a card to another card. Click a line, then the ✕ on it, to remove it.
+- **Nothing is filled in behind your back.** The usual time for a method is only a hint. A missing amount, time or temperature is marked on the step and listed before you publish. As before, an ingredient you pick from the library starts with the amount you last used for it.
+- **What each part does:** the method says what you do and for how long. The tool says where, and carries the heat, the speed or the cut. The ingredient carries the amount. The instruction says how you know it's done.
+- **Undo and redo**, copy a step, add a lane or a step anywhere, zoom, and keyboard shortcuts.
+- **Save draft or Publish**, with a warning before unsaved work is lost.
+
+## Planner and shopping
+
+- **The week is one row of seven days**, with drag and drop, a "Not scheduled" shelf and saved plans.
+- **Yesterday's leftovers ask what to do:** cooked, move to today, or skip.
+- **"Start shopping"** opens a full-screen list with large rows and progress.
+
+## Everywhere
+
+- The browser's own alert boxes are gone: 29 of them are now dialogs and messages in the app, and deleting can be undone.
+- The language you choose is remembered. All 134 methods now have Spanish and French names; 46 were missing.
+- Dialogs close with Esc and give the focus back.
+- The recipe search also looks through ingredients.
+- It opens as fast as before: ready in about 0.3 s on a desktop and in under a second on a processor four times slower.
+
+## How this was checked
+
+- 126 automated checks in the browser: builder (78), planner (20) and the December behaviours, such as sync, guests and offline (28).
+- 54 typed lines in three languages, each read correctly.
+- 16 tests of the rules that merge two devices.
+- All 57 recipes drawn at three screen widths: no line across a step, no text outside its box, no wrong amounts.
+- Contrast measured on eight screens in light and dark.
+- The app read through in Spanish and French.
+
+## Worth a look in your own recipes
+
+These are in the recipes themselves, so they are left as you wrote them:
+
+- Ten recipes chop in the Thermomix for only 1 or 2 seconds. That may be what you do; if not, correct the time.
+- "Cornsartch", "Preare a tray", "Add Spaguetti" and the tag "desert" are typing slips.
+- Short Ribs and Eye Fillet are filed under Dairy & Eggs.
+- The science note was the same paragraph on many cards, and often wrong for the dish. Those stock notes are now hidden. A note you write or generate yourself still shows.
+
+---
+
+# Changes: Phase 0 and Phase 1 of the UX/UI audit (December 2026)
+
+**Phase 0** stops crashes, protects your data and makes sure measurements show correctly.
+**Phase 1** makes the app open fast and feel finished from the first frame.
+
+## Phase 0 — stabilise and protect
+
+### Crashes fixed
+
+- **Rotating the iPad, then tapping a tab, no longer blanks the app.** Some screen state was created conditionally, which broke React's rules for hooks. That state now lives above the layout switch. Screen width is now tracked as state, so layouts follow the device as it rotates.
+- **The Week Plan no longer depends on build quirks.** Its keyboard shortcuts referred to functions defined later in the code. The browser compiler happened to tolerate this; a modern build crashed on it. The shortcuts now come after the functions they use.
+- **The tool options panel** had a hook placed after an early return. Fixed.
+- **A crash in one screen no longer takes down the whole app.** A recovery card appears with **Back to recipes** and **Reload** buttons, and the header stays usable. This works in English, Spanish and French.
+- **A malformed saved recipe** (for example, one with no preparations list) no longer crashes the app at every start.
+
+### Cloud sync made safe
+
+The old sync had several ways to lose data:
+
+- A device pushed its whole copy over the cloud on every change.
+- If the start-up read failed, that device rolled the cloud back to its own older copy.
+- Guests wrote to the cloud too.
+
+Now:
+
+- **Changes save to the device first.** Then, on admin devices only, the app reads the cloud copy, merges it with the device's copy, and writes the merged result. It never overwrites blindly.
+- **Recipes merge one at a time.** The newest edit wins. A deletion is remembered for a year, so an old copy can't bring the recipe back. Other sections, such as the plan, saved plans, cards, custom libraries and favourites, come from whichever side changed them last.
+- **If the cloud can't be read, nothing is written.** The change waits on the device and syncs when the connection returns. The app also syncs when you come back to the tab.
+- **Guests are read-only for the cloud.** Their plan and shopping changes stay on their own device. Settings, Import JSON and Import Pro are hidden from guests.
+- **Optional write key.** The app can send a key that the Apps Script checks and then strips before saving. A wrong key shows up clearly in the app. A key that was accidentally stored in the cloud is stripped when the copy is read.
+- **Clearer status.** The dot and the Settings panel show one of: synced, saving, saved on this device, offline, sync error or key rejected.
+- **Safety net for the first sync after this update.** A recipe found only in a device's older copy is set aside rather than pushed back into the cloud. Settings offers **Restore** or **Discard**.
+- **Older cloud data is handled.** Favourites saved as `{}` by an earlier version no longer break syncing. Each synced section is applied on its own, so one bad section can't block the others.
+
+### "Pinch" is never turned into grams
+
+These units are shown exactly as written everywhere, including cards, yields, baker's %, the shopping list and the print view:
+
+- pinch
+- dash
+- drop
+- to taste
+- as needed
+
+Previously the Pavlova's salt read "0 g" in the Modernist card and the shopping list. It now reads "1 pinch".
+
+If an ingredient appears both weighed and as a pinch, the shopping list shows "10 g + 1 pinch".
+
+Small weights read "<1 g" instead of "0 g".
+
+### Units tidied
+
+- The editor's unit list now includes **pinch, dash, to taste, cloves, stalks, bunch, sprig and slice**.
+- A recipe whose unit isn't in the list keeps that unit, where before it silently became "g".
+- Unit spellings are normalised on load: `l`, `litre` and `liter` become **L**, `clove` becomes **cloves**, and so on.
+- The Carbonara's water now shows **1 L** instead of "1 g".
+
+### Import Pro
+
+- The backend address is now set in **Settings → Import Pro backend**. It defaults to the Railway URL.
+- When Import Pro opens, it checks `/api/health` and shows "backend online" or "Backend offline — check the Railway service".
+- Import Pro is shown to admins on desktop only.
+
+## Phase 1 — speed and first impression
+
+### Opens about 15× faster
+
+`index.html` is now **pre-built**. The browser no longer downloads the 2.9 MB Babel compiler and compiles the whole app on every visit. The build uses the same Babel version and settings, so the app behaves exactly as before.
+
+| Measured in headless Chrome | Before | After |
+|---|---|---|
+| Desktop: first thing on screen | blank until ≈6.5 s | loading skeleton at ≈0.2 s |
+| Desktop: app ready | ≈6.5–6.8 s | ≈0.3–0.4 s |
+| Phone-class CPU (4× slower): app ready | ≈28.6 s | ≈1.4 s |
+| Download (gzipped) | ≈970 KB | ≈340 KB |
+
+### Local-first start-up
+
+The "Loading from cloud…" wait is gone. The app shows your saved copy straight away and merges with the cloud in the background.
+
+### Instant first frame
+
+- A skeleton of the recipe grid appears while the app starts, in light or dark mode.
+- The theme is applied before the first frame, so dark mode no longer flashes white.
+- The skeleton respects reduced-motion settings.
+
+### Installable
+
+- The app has a web app manifest, icons and an Apple touch icon, so you can add it to the home screen.
+- A theme colour is set for light and dark mode.
+- A service worker keeps a copy of the app shell, so it starts on a poor connection. It always checks the network first for the page, and it never caches your cloud data or Import Pro calls.
+- A favicon and page description were added.
+
+### Smaller polish
+
+- The Settings panel now scrolls on short screens, where before its top and bottom were cut off.
+- The sync button explains its status on hover and to screen readers.
+
+## How this was checked
+
+- **22 automated browser checks**, run in headless Chrome against a simulated cloud. They cover:
+  - iPad rotation;
+  - guest read-only behaviour;
+  - a failed cloud read followed by recovery;
+  - two-device merges and deletions;
+  - a built-in recipe staying deleted;
+  - recipes set aside and restored;
+  - a malformed recipe;
+  - "1 pinch" in the card, the phone card and the shopping list;
+  - "L" in the editor;
+  - the Week Plan;
+  - Import Pro online and offline;
+  - the recovery card;
+  - right and wrong write keys.
+- **16 unit tests** for the merge rules.
+- **The Apps Script guard and backup**, tested against mocks.
+- **A lint pass** for React hook-order and scope errors.
+- **The build workflow**, run from a clean copy. It produces the same `index.html`.
