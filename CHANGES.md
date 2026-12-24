@@ -1,3 +1,15 @@
+# Changes: photo cards (24 December 2026)
+
+- **Eight recipes now show their dish.** At rest the photo melts into the small timeline. Point at the card and the timeline fades while the photo opens to fill it. The words stay where they are, on glass tinted by the photo itself, dark in the dark theme.
+- **The photo follows you.** Click, and it travels into the recipe page, where it melts into the drawing in the same way. On a phone the dish comes first, then its name.
+- **Recipes without a photo** give their timeline the whole space, drawn larger. If a photo can't be loaded, its card goes back to this.
+- It opens with the keyboard too, and stays open while the card's menu is open. A quick pass of the pointer doesn't set it off. With "reduce motion" on, nothing moves.
+- Photos load when they are about to be seen, over a blurred stand-in, and are kept for offline use once seen.
+- Changing screens is now one animation instead of two, so it starts a little sooner.
+- **How this was checked:** 23 checks of the cards in every state, the earlier 233, and the same cards in WebKit, the engine Safari uses. The words on the glass keep a contrast of at least 5 to 1 on all eight photos, light and dark. Opening and closing a card holds 60 frames a second, with an occasional slower frame on a processor slowed four times.
+
+---
+
 # Changes: cooking release (24 December 2026)
 
 This release adds what happens after a recipe is written: cooking it, timing it, looking after the library, and starting the next one. It finishes the plan from the December audit. Recipes keep the same format. The only new fields are the ingredient you pin on a card and, when you cook something, a "cooked" entry in the plan.

@@ -11,6 +11,7 @@ Live: https://jorcalde84.github.io/mise-en-code/
 | `index.src.html` | **The app. Edit this one.** It opens on its own too, but slowly, because it compiles in the browser. |
 | `index.html` | The fast build that visitors load. It's generated from `index.src.html`, so don't edit it by hand. |
 | `build.mjs` | Builds `index.html` with the same Babel version and settings the browser used, so behaviour is identical. |
+| `photos/`, `photos.py` | The recipe photos, and the script that prepares them. |
 | `manifest.webmanifest`, `sw.js`, `icons/` | Let the app be added to the home screen and start even when the network is slow. |
 | `CHANGES.md` | What changed in each release. |
 
@@ -27,6 +28,18 @@ GitHub Pages serves the `main` branch as it is, so the `index.html` in this repo
   node build.mjs                                     # index.src.html → index.html
   ```
 - For a quick check without building, open `index.src.html` directly. It behaves the same, but it starts slowly.
+
+## Adding a recipe photo
+
+Name the picture like the recipe, add its line to the list at the top of `photos.py` (the recipe's id and where the dish is in the picture), then:
+
+```sh
+pip install pillow                      # once
+python3 photos.py "folder of pictures"  # writes photos/ and the table in index.src.html
+node build.mjs
+```
+
+Only use pictures you took or are allowed to publish: this repo and the site are public.
 
 ## How sync works now
 

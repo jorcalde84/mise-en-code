@@ -82,7 +82,7 @@
     .mec-skel-logo { font-size: 16px; font-weight: 650; font-stretch: 112%; letter-spacing: -.01em; display: inline-flex; align-items: center; gap: 9px; }
     .mec-skel-main { max-width: 1320px; margin: 0 auto; padding: 36px 28px; }
     .mec-skel-top { display: flex; justify-content: space-between; margin-bottom: 26px; } .mec-skel-top i { width: 230px; height: 44px; border-radius: 10px; } .mec-skel-top i + i { width: 400px; }
-    .mec-skel-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(288px, 1fr)); gap: 18px; } .mec-skel-grid i { height: 268px; border-radius: 14px; }
+    .mec-skel-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(288px, 1fr)); gap: 18px; } .mec-skel-grid i { height: 366px; border-radius: 14px; }
     .mec-skel i { display: block; background: linear-gradient(90deg, var(--a) 0%, var(--b) 50%, var(--a) 100%); background-size: 200% 100%; animation: mec-shimmer 1.4s ease-in-out infinite; }
     @keyframes mec-shimmer { from { background-position: 100% 0; } to { background-position: -100% 0; } }
     @media (max-width: 767px) { .mec-skel-main { padding: 22px 16px; } .mec-skel-top { display: block; } .mec-skel-top i + i { width: 100%; margin-top: 14px; } .mec-skel-grid { grid-template-columns: 1fr; gap: 12px; } }
@@ -108,8 +108,9 @@
       --sh1: 0 1px 2px rgba(17,23,26,.05), 0 0 0 1px rgba(17,23,26,.05);
       --sh2: 0 1px 2px rgba(17,23,26,.05), 0 8px 24px -8px rgba(17,23,26,.16), 0 0 0 1px rgba(17,23,26,.06);
       --sh3: 0 24px 64px -16px rgba(17,23,26,.34), 0 0 0 1px rgba(17,23,26,.07);
+      --sh-open: 0 2px 6px rgba(17,23,26,.07), 0 28px 56px -20px rgba(17,23,26,.4), 0 0 0 1px rgba(17,23,26,.04);
       --r1: 6px; --r2: 9px; --r3: 14px; --r4: 20px;
-      --white: #FFFFFF; --pop: #11171A; --pop-ink: #F3F6F6; --pop-ok: #57D0A6; --pop-bad: #F5A69E; --scrim: rgba(8,13,15,.46);
+      --glass: rgba(255,255,255,.79); --glass-f: saturate(1.7); --white: #FFFFFF; --pop: #11171A; --pop-ink: #F3F6F6; --pop-ok: #57D0A6; --pop-bad: #F5A69E; --scrim: rgba(8,13,15,.46);
       --d1: 120ms; --d2: 200ms; --d3: 340ms; --ease: cubic-bezier(.2,.8,.2,1);
       color-scheme: light;
     }
@@ -122,10 +123,11 @@
       --cold: #3E99D4; --on-cold: #03141F; --cold-t: #86C8F2; --cold-tint: #112B3C;
       --warm: #EDB03A; --on-warm: #2B1C00; --warm-t: #F2C766; --warm-tint: #342810;
       --hot: #F0773A; --on-hot: #2A0F02; --hot-t: #F9A271; --hot-tint: #3A2114;
-      --fierce: #E5503F; --on-fierce: #2A0503; --fierce-t: #F7958A; --fierce-tint: #3C1A17; --scrim: rgba(0,0,0,.62);
+      --fierce: #E5503F; --on-fierce: #2A0503; --fierce-t: #F7958A; --fierce-tint: #3C1A17; --scrim: rgba(0,0,0,.62); --glass: rgba(14,18,20,.5); --glass-f: saturate(1.35) brightness(.5);
       --sh1: 0 0 0 1px rgba(255,255,255,.06);
       --sh2: 0 12px 28px -8px rgba(0,0,0,.6), 0 0 0 1px rgba(255,255,255,.09);
       --sh3: 0 28px 72px -16px rgba(0,0,0,.8), 0 0 0 1px rgba(255,255,255,.1);
+      --sh-open: 0 28px 60px -18px rgba(0,0,0,.85), 0 0 0 1px rgba(255,255,255,.1);
       color-scheme: dark;
     }
     body { background: var(--canvas); color: var(--ink); font-family: var(--f); font-size: var(--t16); line-height: 1.5; font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; text-rendering: optimizeLegibility; }
@@ -215,8 +217,8 @@
     .m-lib-tools { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 22px; } .m-lib-tools .m-search { flex: 1 1 280px; max-width: 420px; } .m-lib-tools .m-search .m-in { height: 40px; }
     .m-cats { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; } .m-cats::-webkit-scrollbar { display: none; } .m-cat { appearance: none; border: 0; background: transparent; cursor: pointer; height: 36px; padding: 0 12px; border-radius: 9px; font: 550 var(--t14)/1 var(--f); color: var(--ink-2); white-space: nowrap; display: inline-flex; align-items: center; gap: 7px; transition: background var(--d1), color var(--d1); } .m-cat small { font: 500 var(--t13)/1 var(--f); color: var(--ink-3); } .m-cat:hover { background: var(--sunken); color: var(--ink); } .m-cat[aria-pressed="true"] { background: var(--ink); color: var(--canvas); } .m-cat[aria-pressed="true"] small { color: inherit; opacity: .7; }
     .m-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(288px, 1fr)); gap: 18px; }
-    .m-card { position: relative; display: flex; flex-direction: column; border-radius: var(--r3); background: var(--surface); box-shadow: var(--sh1); cursor: pointer; transition: box-shadow var(--d2), transform var(--d2) var(--ease); content-visibility: auto; contain-intrinsic-size: 288px 290px; }
-    .m-card:hover { box-shadow: var(--sh2); transform: translateY(-2px); } .m-card-score { padding: 10px 6px 4px; border-radius: var(--r3) var(--r3) 0 0; background: var(--surface-2); box-shadow: inset 0 -1px 0 var(--line); } .m-card-b { padding: 15px 18px 10px; display: flex; flex-direction: column; flex: 1; gap: 5px; } .m-card h3 { font: 610 var(--t18)/1.25 var(--f); font-stretch: 106%; letter-spacing: -.012em; text-wrap: balance; } .m-card-d { font-size: var(--t14); line-height: 1.45; color: var(--ink-2); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .m-card { position: relative; isolation: isolate; display: flex; flex-direction: column; border-radius: var(--r3); cursor: pointer; }
+    .m-card-b { padding: 15px 18px 10px; display: flex; flex-direction: column; flex: 1; gap: 5px; } .m-card h3 { font: 610 var(--t18)/1.25 var(--f); font-stretch: 106%; letter-spacing: -.012em; text-wrap: balance; } .m-card-d { font-size: var(--t14); line-height: 1.45; color: var(--ink-2); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
     .m-card-f { display: flex; align-items: center; gap: 2px; margin-top: auto; padding-top: 8px; font: 500 var(--t13)/1.2 var(--f); color: var(--ink-3); min-height: 40px; } .m-card-f > span:first-child { flex: 1; min-width: 0; } .m-card-a { display: flex; gap: 0; opacity: 0; transition: opacity var(--d1); } .m-card:hover .m-card-a, .m-card:focus-within .m-card-a { opacity: 1; } @media (hover: none) { .m-card-a { opacity: 1; } }
     .m-badge { display: inline-flex; align-items: center; height: 20px; padding: 0 7px; border-radius: 6px; font: 600 var(--t12)/1 var(--f); background: var(--warn-tint); color: var(--warn); } .m-badge.is-quiet { background: var(--sunken); color: var(--ink-2); }
     .m-empty { text-align: center; padding: 72px 24px; color: var(--ink-2); } .m-empty h3 { font: 600 var(--t22)/1.25 var(--f); color: var(--ink); margin-bottom: 6px !important; } .m-empty .m-btn { margin-top: 18px; }
@@ -316,7 +318,7 @@
     @media (max-width: 767px) { .m-bar { padding: 0 10px 0 16px; gap: 2px; } .m-brand { margin-right: auto; } .m-nav { width: 44px; height: 44px; padding: 0; justify-content: center; position: relative; } .m-nav > span:not(.m-count) { display: none; } .m-nav .m-count { position: absolute; top: 3px; right: 2px; } .m-page { padding: 22px 16px 56px; } .m-lib-top h1 { font-size: var(--t36); } .m-grid { grid-template-columns: 1fr; gap: 12px; } .m-btn { height: 44px; } .m-ib { width: 44px; height: 44px; } .m-lib-tools .m-search { flex: 1 1 100%; max-width: none; } .m-lib-tools .m-search .m-in { height: 46px; font-size: var(--t16); } .m-cats { margin: 0 -16px; padding: 0 16px; } .m-cat { height: 40px; } .m-in { font-size: var(--t16) !important; } .m-menu .m-mi { min-height: 46px !important; font-size: var(--t16) !important; } .m-scrim { align-items: flex-end; padding: 0; } .m-dlg { border-radius: 22px 22px 0 0; max-width: none; max-height: 92vh; } }
     @media (min-width: 600px) and (max-width: 767px) { .m-app .m-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; } }
     @media (prefers-reduced-motion: reduce) { .m-app *, .m-app *::before, .m-app *::after, .m-dlg, .m-menu, .m-toast, .m-sheet { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
-    ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 220ms; } ::view-transition-group(mec-score) { animation-duration: 420ms; animation-timing-function: cubic-bezier(.2,.8,.2,1); }
+    ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 220ms; } ::view-transition-group(mec-score), ::view-transition-group(mec-shot) { animation-duration: 480ms; animation-timing-function: cubic-bezier(.32,.08,.12,1); }
     @media print { .m-bar, .m-rail, .m-tabs, .m-sheet, .m-toasts { display: none !important; } }
     @media (max-width: 1099px) { .m-studio-main { grid-template-columns: minmax(0, 1fr) 320px; position: relative; } .m-studio-main .m-pane.is-l { position: absolute; left: 0; top: 0; bottom: 0; width: var(--libw, 276px); z-index: 30; box-shadow: var(--sh3); transition: transform var(--d3) var(--ease), visibility var(--d3); } .m-studio-main.is-nolib .m-pane.is-l { transform: translateX(-104%); visibility: hidden; } .m-state + span + .m-ib + .m-ib + .m-ib { display: none; } }
 
@@ -392,6 +394,39 @@
     /* the flavour is in the mise en place too, so on an iPad held sideways it gives up its place to keep the facts on one line */
     @media (max-width: 1240px) { .m-rec .m-fact.is-flav { display: none; } }
     .m-note.is-after { margin-top: 14px !important; }
+
+    /* ─── Photos: the dish melts into its timeline, and opens on hover ───
+       Only the plate behind the words moves. It grows a little, the picture
+       flows down over the timeline and the lower half turns to glass. */
+    .m-card-plate { position: absolute; inset: 0; z-index: -1; isolation: isolate; overflow: hidden; border-radius: var(--r3); background: var(--surface); box-shadow: var(--sh1); transition: transform var(--shut) var(--bloom), box-shadow var(--shut); --shut: 460ms; --bloom: cubic-bezier(.32,.08,.12,1); }
+    .m-card-m { position: relative; aspect-ratio: 3 / 2; content-visibility: auto; } .m-card-score { position: absolute; left: 4px; right: 4px; top: 50%; transform: translateY(-50%); transition: opacity 280ms 180ms, transform 420ms 120ms var(--ease); } .has-photo .m-card-score { top: auto; bottom: 4px; transform: none; } .m-card-score .m-score { height: auto; }
+    .m-card:not(.has-photo) .m-card-plate::before { content: ""; position: absolute; inset: 0 0 auto; aspect-ratio: 3 / 2; background: radial-gradient(circle at 1px 1px, var(--line-2) .9px, transparent 1.2px) 7px 7px / 16px 16px; -webkit-mask-image: linear-gradient(black 25%, transparent 86%); mask-image: linear-gradient(black 25%, transparent 86%); opacity: .7; }
+    .m-shots, .m-shot-in, .m-glass { position: absolute; inset: 0; } .m-shot, .m-shot-in, .m-shot-g { transition: transform var(--shut) var(--bloom); }
+    .m-shot { position: absolute; left: 0; right: 0; top: 0; height: calc(var(--h) + var(--w) * .24); transform: translateY(calc(var(--w) * .32 - var(--h))); --m: linear-gradient(black var(--h), rgba(0,0,0,.94) calc(var(--h) + var(--w) * .03), rgba(0,0,0,.8) calc(var(--h) + var(--w) * .065), rgba(0,0,0,.58) calc(var(--h) + var(--w) * .1), rgba(0,0,0,.33) calc(var(--h) + var(--w) * .14), rgba(0,0,0,.14) calc(var(--h) + var(--w) * .175), rgba(0,0,0,.04) calc(var(--h) + var(--w) * .21), transparent calc(var(--h) + var(--w) * .24)); -webkit-mask-image: var(--m); mask-image: var(--m); }
+    .m-shot-in { height: var(--h); bottom: auto; transform: translateY(calc(var(--h) - var(--w) * .32)); }
+    .m-shot-g { position: absolute; left: 0; top: 0; width: var(--pw); height: var(--ph); transform: var(--rest); transform-origin: 0 0; background-size: 100% 100%; }
+    .m-pic { display: block; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 420ms; } .m-pic.is-on { opacity: 1; } .is-still, .is-still * { transition: none !important; }
+    .m-glass { overflow: hidden; opacity: 0; transition: opacity 220ms 220ms; --g: linear-gradient(transparent calc(var(--w) * .28), rgba(0,0,0,.07) calc(var(--w) * .36), rgba(0,0,0,.24) calc(var(--w) * .44), rgba(0,0,0,.5) calc(var(--w) * .52), rgba(0,0,0,.76) calc(var(--w) * .6), rgba(0,0,0,.93) calc(var(--w) * .67), black calc(var(--w) * .73)); -webkit-mask-image: var(--g); mask-image: var(--g); } .m-glass::after { content: ""; position: absolute; inset: 0; background: var(--glass); } .m-glass i { position: absolute; left: 0; top: 0; width: var(--pw); height: var(--ph); transform: var(--open); transform-origin: 0 0; background-size: 100% 100%; filter: var(--glass-f); }
+    .mec-dark .m-pic { filter: brightness(.92); }
+    @media (hover: hover) and (pointer: fine) {
+      .m-card:hover { z-index: 2; } .m-card:hover .m-card-plate { box-shadow: var(--sh-open); }
+    }
+    @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+      .m-card:hover .m-card-plate { --shut: 640ms; transform: scale(1.03); transition-delay: 70ms; }
+      .m-card.has-photo:hover :is(.m-shot, .m-shot-in) { transform: none; } .m-card.has-photo:hover .m-shot-g { transform: var(--open); } .m-card.has-photo:hover :is(.m-shot, .m-shot-in, .m-shot-g) { transition-delay: 70ms; will-change: transform; }
+      .m-card.has-photo:hover .m-glass { opacity: 1; transition: opacity 170ms 90ms; } .m-card.has-photo:hover .m-card-f { color: var(--ink-2); transition: color 200ms 90ms; }
+      .m-card.has-photo:hover .m-card-score { opacity: 0; transform: translateY(8px); transition: opacity 200ms 40ms, transform 320ms 40ms var(--ease); }
+    }
+    /* the same with the keyboard, and while the card's own menu is open */
+    @media (prefers-reduced-motion: no-preference) {
+      .m-card.has-photo:is(:focus-visible, :has(:focus-visible, [aria-expanded="true"])) :is(.m-shot, .m-shot-in) { transform: none; } .m-card.has-photo:is(:focus-visible, :has(:focus-visible, [aria-expanded="true"])) .m-shot-g { transform: var(--open); }
+      .m-card.has-photo:is(:focus-visible, :has(:focus-visible, [aria-expanded="true"])) .m-glass { opacity: 1; transition-delay: 60ms; } .m-card.has-photo:is(:focus-visible, :has(:focus-visible, [aria-expanded="true"])) .m-card-score { opacity: 0; transition-delay: 0s; } .m-card.has-photo:is(:focus-visible, :has(:focus-visible, [aria-expanded="true"])) .m-card-f { color: var(--ink-2); }
+    }
+    /* the same picture greets you on the recipe page, still melting into the drawing */
+    .m-hero-s.has-photo { position: relative; overflow: hidden; align-self: stretch; min-height: 244px; display: flex; flex-direction: column; justify-content: flex-end; } .m-hero-g { position: relative; }
+    .m-hero-p { position: absolute; inset: 0 0 84px; background-size: cover; --m: linear-gradient(black calc(100% - 92px), rgba(0,0,0,.94) calc(100% - 81px), rgba(0,0,0,.8) calc(100% - 68px), rgba(0,0,0,.58) calc(100% - 54px), rgba(0,0,0,.33) calc(100% - 39px), rgba(0,0,0,.14) calc(100% - 25px), rgba(0,0,0,.04) calc(100% - 11px), transparent); -webkit-mask-image: var(--m); mask-image: var(--m); }
+    .m-ph .m-hero-s.has-photo { min-height: 0; aspect-ratio: 3 / 2; max-height: 340px; width: 100%; } .m-ph .m-hero-p { bottom: 40px; }
+    ::view-transition-old(mec-shot), ::view-transition-new(mec-shot) { height: 100%; object-fit: cover; object-position: 50% 0; overflow: clip; border-radius: var(--r3); } ::view-transition-old(mec-words) { animation-duration: 130ms; } ::view-transition-new(mec-words) { animation-duration: 220ms; animation-delay: 220ms; animation-fill-mode: both; }
   </style>
 </head>
 <body>
@@ -3563,7 +3598,7 @@ const mecModelOf = (recipe) => { if (!recipe) return mecModel(recipe); let m = _
    Every recipe drawn as a line of music: lanes are staves, steps are
    notes, length is time and colour is heat. Used on library cards and at
    the head of a recipe. */
-function MecScore({ recipe, w = 300, h = 104, hot, onPick, live, done, tight }) {
+function MecScore({ recipe, w = 300, h = 104, hot, onPick, live, done, tight, big }) {
   const g = useMemo(() => {
     const m = mecModelOf(recipe); if (!m.steps) return null;
     const lanes = []; const laneKey = (n) => n.prep.id + ":" + n.l;
@@ -3574,7 +3609,7 @@ function MecScore({ recipe, w = 300, h = 104, hot, onPick, live, done, tight }) 
     return { m, lanes, len, x0, W, laneOf: (id) => lanes.indexOf(laneKey(m.nodes.get(id))) };
   }, [recipe]);
   if (!g) return <svg className="m-score" viewBox={`0 0 ${w} ${h}`} width="100%" height={h} aria-hidden="true"><path className="m-score-wire" d={`M${w * 0.3} ${h / 2}H${w * 0.7}`} strokeDasharray="3 5"/></svg>;
-  const pad = 14, sx = Math.min(2.1, (w - pad * 2) / g.W), n = g.lanes.length, step = Math.min(19, (h - (tight ? 14 : 26)) / Math.max(1, n - 1 || 1)), bar = Math.min(9, Math.max(5.5, step * 0.52));
+  const pad = 14, sx = Math.min(2.1, (w - pad * 2) / g.W), n = g.lanes.length, step = Math.min(big ? 25 : 19, (h - (tight ? 14 : big ? 44 : 26)) / Math.max(1, n - 1 || 1)), bar = Math.min(big ? 11 : 9, Math.max(5.5, step * 0.52));
   const top = (h - step * (n - 1)) / 2, ox = (w - g.W * sx) / 2;
   const X = (id) => ox + g.x0.get(id) * sx, L = (id) => Math.max(bar, g.len(id) * sx), Y = (id) => top + g.laneOf(id) * step;
   return <svg className={"m-score" + (live ? " is-live" : "")} viewBox={`0 0 ${w} ${h}`} width="100%" height={h} preserveAspectRatio="xMidYMid meet" role="img" aria-label={((w) => `${w.stepsFact}: ${w.inLanes(g.m.steps, n)}`)(T[document.documentElement.lang] || T.en)}>
@@ -3849,7 +3884,8 @@ Object.assign(CT.proc.fr, {"froth": "faire mousser", "cream butter & sugar": "cr
 
 /* Smooth hand-over between screens where the browser supports it. */
 const mecCalm = () => { try { return window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch { return true; } };
-const mecGo = (fn) => { if (typeof document === "undefined" || !document.startViewTransition || mecCalm()) { fn(); return; } try { const v = document.startViewTransition(() => ReactDOM.flushSync(fn)); [v.ready, v.finished, v.updateCallbackDone].forEach(p => p && p.catch(() => {})); } catch { fn(); } };
+let _mecGoing = false; /* one change of screen is one animation, even when the step inside asks for its own */
+const mecGo = (fn) => { if (_mecGoing || typeof document === "undefined" || !document.startViewTransition || mecCalm()) { fn(); return; } try { const v = document.startViewTransition(() => { _mecGoing = true; try { ReactDOM.flushSync(fn); } finally { _mecGoing = false; } }); [v.ready, v.finished, v.updateCallbackDone].forEach(p => p && p.catch(() => {})); } catch { fn(); } };
 const mecStore = { get: (k, d) => { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch { return d; } }, set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
 
 /* ── Dialogs and toasts: call from anywhere, drawn once at the root ── */
@@ -4055,6 +4091,66 @@ function MecImport({ t, lang, st, set, health, url, onRun, onImport, onBack, onC
   </MecDialog>;
 }
 /* ═══════════════════════════════════════════════════════════════════════
+   PHOTOS — the dish, melting into its own timeline
+   At rest a card shows both: the picture dissolves into the small timeline.
+   On hover or keyboard focus the timeline fades and the picture opens to
+   fill the card. The words never move or change colour: they stay on glass
+   made from the photo's own colours. A recipe without a photo gives the
+   whole stage to its timeline.
+
+   photos.py makes the files in photos/ and this table. x and y say where
+   the dish is in the picture, r is its shape (width ÷ height), p a tiny
+   blurred copy that stands in while the real one loads.
+   ═══════════════════════════════════════════════════════════════════════ */
+const MEC_PHOTOS = {
+  w0gjfq3j: { n: "bun-bo-xao-d6a508", w: 1000, r: 1.499, x: 0.4, y: 0.55, p: "UklGRs4AAABXRUJQVlA4IMIAAACwBQCdASocABMAPrVMm0mnJCIhMBgMAOAWiWwArDKAAaocPfGssyTFJQVQAFtQjb0p7tmpNkAA/vfwemNkqu5WXGLn6FehCQZlfNnyTN5VOuWr/pOJB6GlX7PaG+I1VRsp2G+2dkJtB8kx8RtBnCMLlhL6NUztVoC1T16QvrKBk/ZqER2DrwNfHi9Go0B/t1aupg3GFkwRuM77hNFI1YJ7lUjtkbux563u59+UUDWwygnIMuJKZ+nUmragUmYBwAOAAA==" },
+  "127vfi2s": { n: "cazuela-coccion-lenta-3cb3c3", w: 1200, r: 1.217, x: 0.44, y: 0.47, p: "UklGRvwAAABXRUJQVlA4IPAAAADQBgCdASocABcAPrVKoUunJCMhsBgIAOAWiWwAnTKEdWLSfZoA249rrcJWOTXt6atP9BtrPjr4zTHZqgcAKAAA/uxaP+T6nLB/8Sms9eu3zH05Jqd1ztyPo1BjiZobHRPzX4tyrTRi7yZCkfxeoDxcqH0+YpzCgeWGz+atq1HTxzk6AHwFQ0xrSlQkY/hLNuarRN3iZV0H8aZg+B8bwewryLRuL2Yj1tIPk9yX3IcmdQW8DiP4Cp5Ln3MJAHo77DVVGxRvBtNqY2+R5vVglw1ZGz0vGVGLz0/ZEzeiudmzT1mv6jXKXAk0EUOm3emgAAA=" },
+  ylk9siou: { n: "classic-roman-carbonara-52f8c2", w: 1200, r: 1.0, x: 0.45, y: 0.5, p: "UklGRgIBAABXRUJQVlA4IPYAAABwBgCdASocABwAPqlIm0mmJKKhN/VYAMAVCWwAnTlBfgHHbV8YxhOfmNHzQWu4xAj/XXrQvw+3BLnL1oAA/dvacOtQLhj6n/VSZrUxA/UX8MLlvplV1BAaATjom0+jJP4eagnHU8W1oRbgPw9DVM3UHMuuvuGqQfjcXrXl0tnXAjZxVet08S9miBq/fZsXtdn+0L/JXyVLBYoPO2S1PSmIf/QmFicTbSP7Fe6S1kJgQmQgrbclmzyx48t9wyofEFD/4t6DDWYMIA6jywxsjon8k1EDXPTPT8oVIo+sd2ZWaEKqDmFEvT+yMVGzyhtfSgv79ne0AAA=" },
+  "1cp93np5": { n: "creme-brulee-9cd191", w: 1280, r: 1.5, x: 0.46, y: 0.5, p: "UklGRggBAABXRUJQVlA4IPwAAADwBwCdASocABMAPrVOpEunJCOhqAqo4BaJbACdMoR5n7NwhmgWIDRmXmF2mnbAnF/mruJNicxa1LnMsLxZmxlNTRiQZ/c+YIAA/khh706M7kCJ7TNJbPLGpCimp6MbXOKnxWJM49RRFPKQkImkJCTkCt75GF6V+DJRy1nTpk1XPWUJPG4lRgvRoZILpiHzyt6GRQWfGySBYkq6fbh0hzZ2yF7piigAisVrHAZQAmTCYr7VXNjk+NujKQKVWV1t31+rBL4BWom980VjPj2t63Eb//f9I6GoKBRTBQlHHHZT8RcYcJb+5Kj1C/AT3adoa9F0OV4FIBQlQmgAAAA=" },
+  ok48nd53: { n: "lomo-saltado-e67954", w: 900, r: 1.5, x: 0.5, y: 0.55, p: "UklGRvIAAABXRUJQVlA4IOYAAABwBgCdASocABMAPrVOnkunJCKhqA1Q4BaJbACdMoSCv6y54AzmqiWHj5p28y5Ij9GxbUj94frL6tbsYAAA/vXxoAuyc6EIWhFYfld++wy5AjMfoAMu2KpUqCQwMb+2amsANFSm2cUZvE1MrB/05UbogIxtlOp3ZZxSl6BStKkPfOA7U2NoMkhkTKAgP2oMg5Pg5aIaDii8ijcQvQmchBjttVBvTfLCs2ehIwNNlQgsso796A/pUVmpYYPdtJl7tDxMl9RZe3gv/24a/EzvuB24+kzbOf3PB9qdXNQmL73h0oY3SAAAAA==" },
+  wrglees3: { n: "pebre-364a97", w: 720, r: 1.0, x: 0.49, y: 0.5, p: "UklGRuoAAABXRUJQVlA4IN4AAACwBgCdASocABwAPrFKmkmnJKIhMAwA4BYJbACdMoR1Z2HhqgPQ/K1srsYUOttflVyY1I11Q93tpgDIQHTvAAD+9sh3wBsAGE+xsc8F0tWsnyi9qhyISJhaTnDPvjTXEhxYli1NIMZpvk6pRhfrKpYuNKJmUzgqdbZY8KPOulNocv2YKHrV9+6d+zkuSKW5H+XN6KRn3szDkLMQM/caxoWenrKZoFfPZN27/X99YkXLVEpi+0e3vNGg+YtdQS8m02LEzPpAoits+tygxsFAgVTZExVoRdNEYyTh24/UgAA=" },
+  nposlv3u: { n: "reverse-engineered-pavlova-9b4925", w: 1280, r: 1.5, x: 0.5, y: 0.52, p: "UklGRrYAAABXRUJQVlA4IKoAAADQBQCdASocABMAPrVMn0onJCKhsAgA4BaJYwC26MKCVDt/TXtWGAz/gQD4Ly1CXJKWVmz7zIdgAP7x9oxtWcHNnXjzAs/r6gBGir5+TSVpN8u9IwbmQDE4G7dgWti24Bu7ypUs0H3Iyj0R8zctWqFUJNhXNaGuYNxxS9klgE5ktzxCB7umRcJj4SlWYcffFnEA6u7YAr9QqmBDqmcXTFVm+trZa2qy64AAAA==" },
+  f9s6ryvp: { n: "torta-tres-leches-ef0be3", w: 913, r: 0.761, x: 0.52, y: 0.5, p: "UklGRsYAAABXRUJQVlA4ILoAAADQBgCdASocACUAPqlIl0mmJKIhNVgMAMAVCWMAwrPnfsiWj8u0d0OmaKSd0rE4dqcxTIzDfM1h3GCpoDmrTwAA/unW0AvLHZ95vRuIR3xw3Z28SL/PRsIeLAY13whQPzkDvL7nr0iuYZcELbq0kDXR0xQNGTujPjgtt4cGFAkZbElVnnqwdqpqs9dqA3Zlr+3w67U5QlPisW2z8IZ8qMXwkF6uF7vm/NM2BKPeMwZe1j8GeYBZtd3GAAA=" }
+};
+const _mecPicIn = new Set(), _mecPicBad = new Set();
+const mecPhoto = (r) => { const p = r && MEC_PHOTOS[r.id]; return p && !_mecPicBad.has(p.n) ? p : null; };
+const mecPicBlur = (p) => ({ backgroundImage: `url(data:image/webp;base64,${p.p})` });
+
+/* The picture itself, over its blurred stand-in. If it can't be found, the card goes back to the timeline. */
+function MecPic({ p, sizes, alt = "", soon, at, onBad }) {
+  const ref = useRef(null), [on, setOn] = useState(_mecPicIn.has(p.n)), seen = () => { _mecPicIn.add(p.n); setOn(true); };
+  useLayoutEffect(() => { const e = ref.current; if (e && e.complete && e.naturalWidth) seen(); }, [p]);
+  return <img ref={ref} className={"m-pic" + (on ? " is-on" : "")} src={`photos/${p.n}-720.webp`} srcSet={p.w > 720 ? `photos/${p.n}-720.webp 720w, photos/${p.n}-1280.webp ${p.w}w` : undefined} sizes={p.w > 720 ? sizes : undefined} alt={alt} loading={soon ? "eager" : "lazy"} decoding="async" draggable={false} style={at ? { objectPosition: `${p.x * 100}% ${p.y * 100}%` } : undefined} onLoad={seen} onError={() => { _mecPicBad.add(p.n); if (onBad) onBad(); }}/>;
+}
+
+/* Where the picture sits at rest and opened, from the card's own size. Sizes
+   are read for every card first and written after, so the page is laid out once.
+   The soft edge travels by moving the masked layer down while its contents move
+   back up by as much: only transforms and opacity change, so it stays smooth. */
+const _mecShots = new Map(); let _mecShotRO = null, _mecShotQ = [];
+const mecShotPlace = (el, w, H) => {
+  const p = _mecShots.get(el), old = el._mecAt; if (!p || !w || !H || (old && old[0] === w && old[1] === H)) return; el._mecAt = [w, H];
+  const z = w / 1.5, between = (v, a, b) => Math.min(b, Math.max(a, v)), openH = Math.max(H, w / p.r), openW = openH * p.r, restH = Math.max(z * 0.86, w / p.r), restW = restH * p.r;
+  const put = (k, v) => el.style.setProperty(k, v), px = (n) => n.toFixed(2) + "px";
+  if (old) { el.classList.add("is-still"); requestAnimationFrame(() => requestAnimationFrame(() => el.classList.remove("is-still"))); }
+  put("--w", px(w)); put("--h", px(H)); put("--pw", px(openW)); put("--ph", px(openH));
+  put("--rest", `translate(${px(between(w / 2 - p.x * restW, w - restW, 0))}, ${px(between(z * 0.4 - p.y * restH, z * 0.86 - restH, 0))}) scale(${(restH / openH).toFixed(5)})`);
+  put("--open", `translate(${px(between(w / 2 - p.x * openW, w - openW, 0))}, ${px(between(H * 0.4 - p.y * openH, H - openH, 0))}) scale(1)`);
+};
+const mecShotWatch = (el, p) => {
+  if (!el) return; _mecShots.set(el, p); el._mecAt = null;
+  if (_mecShotQ.push(el) === 1) queueMicrotask(() => { const q = _mecShotQ.map(e => [e, e.offsetWidth, e.offsetHeight]); _mecShotQ = []; q.forEach(x => mecShotPlace(...x)); });
+  if (!_mecShotRO && typeof ResizeObserver !== "undefined") _mecShotRO = new ResizeObserver(l => l.map(x => [x.target, x.target.offsetWidth, x.target.offsetHeight]).forEach(x => mecShotPlace(...x)));
+  if (_mecShotRO) _mecShotRO.observe(el);
+  return () => { _mecShots.delete(el); if (_mecShotRO) _mecShotRO.unobserve(el); };
+};
+function MecShot({ p, soon, onBad }) {
+  const ref = useRef(null), blur = mecPicBlur(p);
+  useLayoutEffect(() => mecShotWatch(ref.current, p), [p]);
+  return <div ref={ref} className="m-shots"><div className="m-shot"><div className="m-shot-in"><div className="m-shot-g" style={blur}><MecPic p={p} soon={soon} sizes={`(max-width: 767px) 92vw, ${Math.round(Math.max(320, 376 * p.r))}px`} onBad={onBad}/></div><div className="m-glass"><i style={blur}/></div></div></div></div>;
+}
+/* END PHOTOS */
+/* ═══════════════════════════════════════════════════════════════════════
    LIBRARY — every recipe, recognisable by its score
    ═══════════════════════════════════════════════════════════════════════ */
 const MEC_CATS = ["Entrees", "Mains", "Desserts", "Drinks & Cocktails", "Sides & Salads"];
@@ -4067,7 +4163,7 @@ let _mecLibY = 0, _mecLastOpen = null, _mecLibF = { cat: "all", on: [], tag: "" 
 const _mecNeeds = new WeakMap(), mecNeeds = (r) => { if (!_mecNeeds.has(r)) _mecNeeds.set(r, mecIssues(r, T.en, "en").length); return _mecNeeds.get(r); };
 
 function BrV({ rs, all, sr, sSr, oO, oE, oC, oD, oDup, wpAddSlot, t, lang, isAdmin, isMobile, markedForReview, onClearFlags, cookLog, own, onTool }) {
-  const [cat, setCat] = useState(_mecLibF.cat), [on, setOn] = useState(_mecLibF.on), [tag, setTag] = useState(_mecLibF.tag), [sort, setSortState] = useState(() => mecStore.get("mise_en_code_sort", "added")), [flag, setFlag] = useState(false), [tidyN, setTidyN] = useState(0);
+  const [cat, setCat] = useState(_mecLibF.cat), [on, setOn] = useState(_mecLibF.on), [tag, setTag] = useState(_mecLibF.tag), [sort, setSortState] = useState(() => mecStore.get("mise_en_code_sort", "added")), [flag, setFlag] = useState(false), [tidyN, setTidyN] = useState(0), [, miss] = useState(0);
   const flags = useMemo(() => new Set(markedForReview || []), [markedForReview]), nFlag = rs.filter(r => flags.has(r.id)).length, setSort = (v) => { setSortState(v); mecStore.set("mise_en_code_sort", v); };
   useEffect(() => { _mecLibF = { cat, on, tag }; }, [cat, on, tag]);
   useLayoutEffect(() => { window.scrollTo(0, _mecLibY); const f = () => { _mecLibY = window.scrollY; }; window.addEventListener("scroll", f, { passive: true }); return () => window.removeEventListener("scroll", f); }, []);
@@ -4090,8 +4186,8 @@ function BrV({ rs, all, sr, sSr, oO, oE, oC, oD, oDup, wpAddSlot, t, lang, isAdm
   }, [rs, cat, sort, flag, flags, on, tag, cookLog, isAdmin]);
   const grid = useMecSlide([sort, cat, flag, on.join(), tag, sr].join("|")), sorts = [["added", t.sortNew], ["edited", t.sortEdited], ["cooked", t.sortCooked], ["az", t.sortAz], ["fast", t.sortFast]];
   const open = (r, e) => {
-    const el = e && e.currentTarget && e.currentTarget.closest ? e.currentTarget.closest(".m-card") : null, s = el && el.querySelector(".m-card-score");
-    document.querySelectorAll(".m-card-score").forEach(x => { x.style.viewTransitionName = ""; }); if (s) s.style.viewTransitionName = "mec-score";
+    const el = e && e.currentTarget && e.currentTarget.closest ? e.currentTarget.closest(".m-card") : null, pic = (c) => c.classList.contains("has-photo"), name = (c, on) => [[".m-card-score", "mec-score", true], [".m-card-plate", "mec-shot", pic(c)], [".m-card-b", "mec-words", pic(c)]].forEach(([q, n, yes]) => { const x = c.querySelector(q); if (x) x.style.viewTransitionName = on && yes ? n : ""; });
+    document.querySelectorAll(".m-card").forEach(c => name(c, false)); if (el) name(el, true);
     _mecLastOpen = r.id; _mecLibY = window.scrollY; mecGo(() => oO(r.id));
   };
   const drafts = rs.filter(r => r.status !== "published").length;
@@ -4120,11 +4216,12 @@ function BrV({ rs, all, sr, sSr, oO, oE, oC, oD, oDup, wpAddSlot, t, lang, isAdm
       {nOn > 0 && <div className="m-cats is-on">{picked.map(k => <button key={k} className="m-cat is-pick" onClick={() => flip(k)} aria-label={`${t.clearW}: ${filters.find(f => f[0] === k)[1]}`}>{filters.find(f => f[0] === k)[1]}<MecI n="close" s={14}/></button>)}{tagOn && <button className="m-cat is-pick" onClick={() => setTag("")} aria-label={`${t.clearW}: ${tagOn.x}`}>{tagOn.x}<MecI n="close" s={14}/></button>}</div>}
     </div>
     {list.length === 0 ? <div className="m-empty"><h3>{sr ? t.noMatch : nOn ? t.noFit : t.none}</h3>{sr && <p>{t.noMatchSub}</p>}{sr ? <button className="m-btn" onClick={() => sSr("")}>{t.clearSearch}</button> : nOn || cat !== "all" || flag ? <button className="m-btn" onClick={wipe}>{t.clearW}</button> : isAdmin && !isMobile ? <button className="m-btn is-pri" onClick={oC}><MecI n="plus" s={16}/>{t.newBlank}</button> : null}</div> :
-      <div className="m-grid" ref={grid}>{list.map(r => {
-        const m = mecModelOf(r), dr = r.status !== "published", last = sort === "cooked" ? cookLog.get(r.id) : null;
-        return <article key={r.id} data-id={r.id} className="m-card" tabIndex={0} draggable={!isMobile} onDragStart={e => drag(e, r)} onClick={e => open(r, e)} onKeyDown={e => { if (e.target === e.currentTarget && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); open(r, e); } }} aria-label={r.name || t.untitledStep}>
-          <div className="m-card-score" style={_mecLastOpen === r.id ? { viewTransitionName: "mec-score" } : undefined}><MecScore recipe={r} w={300} h={96}/></div>
-          <div className="m-card-b">
+      <div className="m-grid" ref={grid}>{list.map((r, i) => {
+        const m = mecModelOf(r), p = mecPhoto(r), from = _mecLastOpen === r.id, dr = r.status !== "published", last = sort === "cooked" ? cookLog.get(r.id) : null;
+        return <article key={r.id} data-id={r.id} className={"m-card" + (p ? " has-photo" : "")} tabIndex={0} draggable={!isMobile} onDragStart={e => drag(e, r)} onClick={e => open(r, e)} onKeyDown={e => { if (e.target === e.currentTarget && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); open(r, e); } }} aria-label={r.name || t.untitledStep}>
+          <div className="m-card-plate" style={from && p ? { viewTransitionName: "mec-shot" } : undefined}>{p && <MecShot key={p.n} p={p} soon={i < (isMobile ? 2 : 8)} onBad={() => miss(n => n + 1)}/>}</div>
+          <div className="m-card-m"><div className="m-card-score" style={from ? { viewTransitionName: "mec-score" } : undefined}><MecScore recipe={r} w={300} h={p ? 46 : 172} tight={!!p} big={!p}/></div></div>
+          <div className="m-card-b" style={from && p ? { viewTransitionName: "mec-words" } : undefined}>
             <h3>{r.name || "Untitled"}</h3>
             {r.description && <p className="m-card-d">{r.description}</p>}
             <div className="m-card-f"><span>{dr && <span className="m-badge" style={{ marginRight: 8 }}>{t.draft}</span>}{last ? `${t.lastCooked} ${mecDay(last.day, lang, { day: "numeric", month: "short" })}` : <>{mecCatName(mecCat(r), t)}{m.total ? ` · ${mecAbout(m.total, lang)}` : ""}</>}</span>
@@ -6132,6 +6229,7 @@ function VwV({ r: rc, oB, oE, t, lib, tl: tLib, lang, isAdmin, isMobile, paramet
   };
   const flip = (k, v, set) => { set(v); mecStore.set(k, v); };
   const back = () => mecGo(oB), plan = () => wpAddSlot && wpAddSlot(rc, sv), cook = () => { mecBell(); onCook(rc, sv); }, cookW = cookAt ? t.cookOn(Math.min(cookAt.i + 1, model.steps)) : t.cookW;
+  const [, miss] = useState(0);
   const makes = hasCard && card.mc.yield && card.mc.yield.value && !(card.mc.yield.without || []).length ? card.mc.yield.value * sv / base : 0;
   const facts = <div className="m-facts">
     <div className="m-fact"><span>{t.serves}{sv !== base && ", " + t.scaledFrom(base)}</span><MecStepper v={sv} set={sSv} label={t.serves}/></div>
@@ -6146,13 +6244,18 @@ function VwV({ r: rc, oB, oE, t, lib, tl: tLib, lang, isAdmin, isMobile, paramet
   const cardView = hasCard ? <><StaleCardBanner isStale={isStale && isAdmin && !!mecCardNote(card.mc)} onEdit={oE} onRegenerate={onRegenerate} regenStatus={regenStatus} regenError={regenError} hasApiKey={hasApiKey} isMobile={isMobile} t={t}/><ModernistCardView card={card} rc={rc} sv={sv} base={base} t={t} lang={lang} isAdmin={isAdmin} isMobile={compact && w < 768} onPin={onPin}/></> : null;
   const mise = <MecMise recipe={rc} model={model} all={all} sv={sv} base={base} grams={grams} t={t} lang={lang} tLib={tLib} ticks={ticks} setTicks={setTicks} setHl={compact ? null : setHl} flavour={flavour}/>;
 
+  /* the drawing of the recipe, with the dish melting into it when there is a photo */
+  const photo = mecPhoto(rc), hero = (W, h, small, more, extra) => <div className={"m-hero-s" + (photo ? " has-photo" : "")} style={{ viewTransitionName: photo ? "mec-shot" : "mec-score", ...extra }}>
+    {photo && <div className="m-hero-p" style={{ ...mecPicBlur(photo), backgroundPosition: `${photo.x * 100}% ${photo.y * 100}%` }}><MecPic p={photo} at soon alt={rc.name} sizes="(max-width: 767px) 92vw, 470px" onBad={() => miss(n => n + 1)}/></div>}
+    <div className="m-hero-g" style={photo ? { viewTransitionName: "mec-score" } : undefined}><MecScore recipe={rc} w={W} h={photo ? small : h} tight={!!photo} live {...more}/></div>{more && <MecHeatKey t={t}/>}</div>;
+
   if (compact) {
     const cur = tab === "algo" || (["graph", "time"].includes(tab) && w < 700) ? "steps" : tab; let lastLane = null; const manyLanes = model.lanes > 1;
     return <div className={"m-ph" + (isMobile ? " is-solo" : "")}>
       <div className="m-ph-bar no-print"><button className="m-ib" onClick={back} aria-label={t.backTo}><MecI n="back" s={20}/></button><div className="m-seg" role="tablist"><button role="tab" aria-selected={cur === "steps"} onClick={() => turn("algo")}>{t.stepsTab}</button>{w >= 700 && <button role="tab" aria-selected={cur === "graph"} onClick={() => turn("graph")}>{t.algo}</button>}<button role="tab" aria-selected={cur === "mise"} onClick={() => turn("mise")}>{t.ingTab}</button>{w >= 700 && model.steps > 1 && <button role="tab" aria-selected={cur === "time"} onClick={() => turn("time")}>{t.timeT}</button>}{hasCard && <button role="tab" aria-selected={cur === "card"} onClick={() => turn("card")}>{w < 420 ? t.cardTab.split(" ").slice(-1)[0].replace(/^./, c => c.toUpperCase()) : t.cardTab}</button>}</div>{isAdmin && <button className="m-ib" data-act="edit" onClick={oE} aria-label={t.editRecipe}><MecI n="edit" s={20}/></button>}</div>
       <div className="m-ph-in" style={cur === "graph" || cur === "time" || (cur === "card" && w >= 768) ? { maxWidth: 1000 } : undefined}>
-        {(cur === "steps" || cur === "mise") && <><h1>{rc.name}</h1>{rc.description && cur === "steps" && <MecClamp className="m-hero-d" text={rc.description} t={t}/>}{facts}{cur === "steps" && lastNote}</>}
-        {cur === "steps" && <><div className="m-hero-s" style={{ viewTransitionName: "mec-score", marginBottom: 8 }}><MecScore recipe={rc} w={340} h={96} live/></div>
+        {(cur === "steps" || cur === "mise") && <>{photo && cur === "steps" && hero(340, 96, 58, null, { marginBottom: 20 })}<h1>{rc.name}</h1>{rc.description && cur === "steps" && <MecClamp className="m-hero-d" text={rc.description} t={t}/>}{facts}{cur === "steps" && lastNote}</>}
+        {cur === "steps" && <>{!photo && hero(340, 96, 58, null, { marginBottom: 8 })}
           {model.preps.filter(p => p.comment && p.comment.trim()).map(p => <section key={p.id} className="m-ph-note"><h3>{model.preps.length > 1 && p.name ? p.name : t.prepNotes}</h3><MecClamp text={p.comment.trim()} t={t}/></section>)}
           <div className="m-ph-flow">{model.order.map((id, i) => { const n = model.nodes.get(id), lane = n.prep.id + n.l, show = manyLanes && lane !== lastLane; lastLane = lane; return <React.Fragment key={id}>{show ? <div className="m-ph-lane">{n.prep.isModule && model.mains.length ? n.prep.name + (mecLaneGiven(n.prep, n.l) ? " · " + mecLaneName(n.prep, n.l, t) : "") : mecLaneName(n.prep, n.l, t)}</div> : i ? <i className="m-ph-link"/> : null}<article className="m-step" data-ph={id}><MecStepBody step={n.s} model={model} recipe={rc} all={all} sv={sv} base={base} lang={lang} t={t} grams={grams} detail/></article></React.Fragment>; })}</div></>}
         {cur === "graph" && <div className="has-sheetx">{model.home.map(p => <section key={p.id} className="m-sect">{model.home.length > 1 && <div className="m-sect-h"><h2>{p.name || t.mainW}</h2></div>}<MecSideScroll label={[t.lanesL, t.lanesR]}><MecGraph recipe={rc} preps={[p, ...(model.mains.length ? model.attached.get(p.id) || [] : [])]} model={model} lang={lang} t={t} sv={sv} base={base} all={all} grams={grams} sel={sel} onSel={id => setSel(sel === id ? null : id)} laneW={212} avail={Math.min(1000, w) - 40}/></MecSideScroll></section>)}</div>}
@@ -6168,7 +6271,7 @@ function VwV({ r: rc, oB, oE, t, lib, tl: tLib, lang, isAdmin, isMobile, paramet
   const long = (rc.name || "").length > 34;
   return <main className={"m-rec" + (sel && tab !== "card" ? " has-sheet" : "")}>
     <div className="m-rec-nav no-print"><button className="m-btn is-quiet" onClick={back}><MecI n="back" s={17}/>{t.backTo}</button><span style={{ flex: 1 }}/><button className="m-btn is-quiet" onClick={plan}><MecI n="planadd"/>{t.addToPlan}</button><button className="m-btn is-quiet" onClick={printRecipe} aria-label={t.savePdf}><MecI n="print"/>{t.pdf}</button>{isAdmin && <button className="m-btn" data-act="edit" onClick={oE}><MecI n="edit" s={16}/>{t.editRecipe}</button>}{model.steps > 0 && <button className="m-btn is-pri" data-act="cook" onClick={cook}><MecI n="play" s={16}/>{cookW}</button>}</div>
-    <div className="m-hero"><div><h1 className={long ? "is-long" : ""}>{rc.name}</h1>{rc.description && <MecClamp className="m-hero-d" text={rc.description} t={t}/>}{facts}{lastNote}</div><div className="m-hero-s" style={{ viewTransitionName: "mec-score" }}><MecScore recipe={rc} w={430} h={128} hot={sel} onPick={id => { if (tab === "card") setTab("algo"); pick(id); }} live/><MecHeatKey t={t}/></div></div>
+    <div className="m-hero"><div><h1 className={long ? "is-long" : ""}>{rc.name}</h1>{rc.description && <MecClamp className="m-hero-d" text={rc.description} t={t}/>}{facts}{lastNote}</div>{hero(430, 128, 74, { hot: sel, onPick: id => { if (tab === "card") setTab("algo"); pick(id); } })}</div>
     <div className="m-tabs no-print" ref={tabsRef}><div className="m-seg" role="tablist"><button role="tab" aria-selected={tab === "algo"} onClick={() => swap("algo")}>{t.algo}</button>{model.steps > 1 && <button role="tab" aria-selected={tab === "time"} onClick={() => swap("time")}>{t.timeT}</button>}{hasCard && <button role="tab" aria-selected={tab === "card"} onClick={() => swap("card")}>{t.cardTab}</button>}</div><span className="m-sp"/>
       {tab !== "card" ? (() => { const sw = [["rail", t.railOn, rail, () => { setRail(!rail); if (!tightLanes(rc, vpW)) mecStore.set("mise_en_code_rail", !rail); }], ...(tab === "algo" ? [["detail", t.detailOn, detail, () => flip("mise_en_code_detail", !detail, setDetail)], ["grams", t.gramsOn, grams, () => flip("mise_en_code_grams", !grams, setGrams)]] : []), ...(model.steps > 2 ? [["crit", t.critW, crit, () => setCrit(!crit), t.critHint]] : [])];
         return w >= (lang === "en" ? 1240 : 1420) ? sw.map(([k, l, on, f, tip]) => <button key={k} className="m-switch" role="switch" aria-checked={on} title={tip} onClick={f}><i/>{l}</button>) : <MecMenuButton className="m-btn is-sm is-quiet" label={t.viewW} text={<><MecI n="sliders" s={16}/>{t.viewW}</>}>{close => <>{sw.map(([k, l, on, f]) => <MecMi key={k} on={on} onClick={() => { close(); f(); }}>{l}</MecMi>)}</>}</MecMenuButton>; })()
