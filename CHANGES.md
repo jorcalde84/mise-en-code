@@ -1,3 +1,78 @@
+# Changes: cooking release (24 December 2026)
+
+This release adds what happens after a recipe is written: cooking it, timing it, looking after the library, and starting the next one. It finishes the plan from the December audit. Recipes keep the same format. The only new fields are the ingredient you pin on a card and, when you cook something, a "cooked" entry in the plan.
+
+## Cook Mode
+
+- **One step at a time, in large type.** The instruction starts at 28 px, and there are three text sizes. Amounts, heat, time and tool sit with the step.
+- **"Get ready" comes first:** what to weigh, which tools, how many servings, and when to turn the oven on if no step says so.
+- **Timers** start from the step, or from the clock button for anything else. Several can run at once. They follow you to other screens and other recipes, and survive a reload. They ring as long as the page is open.
+- **The screen stays on** where the device allows it. If it doesn't, the page says so.
+- **"While this runs"** suggests what you can do during a wait. A step whose turn hasn't come says which one it is waiting for.
+- **Leave and come back.** Your place is kept for three days, and the button then reads "Continue from step 4".
+- **At the end, "Save as cooked"** records the date and a note for next time. If the meal was in the plan, that entry is marked. If not, one is added for today.
+- Swipe, use the arrow keys, or press the space bar for the timer.
+
+## Timeline and critical path
+
+- **Timeline** is a third tab: every lane against the clock, planned for one cook, backwards from serving. A solid line means your hands are busy; a dashed one means the step runs by itself. Long waits are folded.
+- **"Ready at 19:30"** tells you when to start, including the day before if needed.
+- **Critical path** marks the longest chain of steps, on the algorithm and on the timeline. Every other step says how long it can wait.
+- **Total time and hands-on time now come from this plan**, so they allow for what can overlap and what can't. Many totals are shorter than before.
+
+## Modernist card
+
+- **Choose the ingredient everything is measured against.** The choice is kept with the recipe. Until you choose, it is still the heaviest solid.
+- **"Why it works"** gives up to four short notes that fit the dish: why the custard sets, why the meat browns, why the potatoes are fried twice. There are 70 of them, each tied to what the step really does. Steps show theirs too. A note you wrote yourself still comes first.
+- Water that goes round a mould or under a steamer no longer counts in the yield. The Crème Brûlée was 2 kg too heavy.
+
+## Library
+
+- **Sort** by recently edited or last cooked, besides the three orders you had.
+- **Filter** by drafts, needs checking, not cooked yet, or tag. A tag finds every spelling of itself, so "chilean" also finds "chilena".
+- **Bin.** A deleted recipe waits 30 days on that device, also when another device deleted it.
+- **Tidy up** finds typing slips, tags that mean the same, own ingredients entered twice or filed in the wrong place, and amounts that look odd. Nothing changes until you accept it, and Undo takes it back.
+
+## Starting and building a recipe
+
+- **New** offers an empty recipe, four shapes to fill in, a copy of one of yours, a pasted recipe or a file.
+- **"Recently used"** sits at the top of the ingredient, method and tool lists.
+- **A typed line that opens with "then"** starts a step of its own after the one you are on.
+- **Tooltips** show shortcuts, appear on keyboard focus, and on a long press where there is no mouse.
+
+## Planner
+
+- A planned meal can be cooked or opened straight from the week, already scaled to its servings.
+
+## Languages, colour and small things
+
+- Settings, sync messages and file messages are now in Spanish and French too. So are nine methods that had been added by hand, such as "slow drip" and "torching".
+- Every colour now comes from the palette at the top of the file, the printed pages included.
+- On a phone, buttons in dialogs, lists and the recipe tabs are at least 40 px high.
+- Esc now closes a dialog even after the button you pressed has gone.
+
+## Repaired in imported recipes
+
+- Some imported steps had lost their time, or had a temperature written where the time goes. The Lomo Saltado's potatoes were down for 160 minutes at 160 °C; the text says 4 to 5. These are put right when the recipe opens.
+
+## How this was checked
+
+- 211 automated checks in the browser: builder (79), planner (20), library tools (48), Cook Mode (36) and the earlier behaviours, such as sync, guests and offline (28).
+- All 57 recipes went through Cook Mode, step by step, in three languages.
+- The plan of all 57 recipes, 438 steps: nothing starts before what it needs, and one cook never has two things in hand.
+- 54 typed lines in three languages, 16 tests of the rules that merge two devices, and every recipe drawn at three widths.
+- Contrast, control size and names on the new screens, on a computer and a phone, light and dark.
+- **Not checked:** a real iPhone or iPad. Timers and the screen staying on are worth trying there first.
+
+## Worth a look in your own recipes
+
+Tidy up lists these under "Worth a look", because only you can say:
+
+- Salt: 8 tsp in the Guacamole, 10 tsp in the Punta de Ganso, 6 tsp in the Pescado meunière.
+- Amounts that look like a leftover "1": 1 g of beef mince (Salsa Bolognesa), 1 ml of chicken stock (Pollo Arvejado), 1 g of brotes de soya (Bún Bò Xào).
+
+---
+
 # Changes: design release (24 December 2026)
 
 Every screen is redrawn, the recipe builder is rebuilt, and one engine now does all the measuring. Your recipes, plan, cards and sync are untouched: this release changes how they are shown and edited, not what is stored. It includes everything from the December update below.

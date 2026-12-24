@@ -1,6 +1,6 @@
 # Mise en Code
 
-Recipes modelled as algorithms. Mise en Code is a single-file React app with flowcharts, a Modernist-style card view, a week planner and a shopping list. It syncs through Google Apps Script, and Import Pro (on Railway) parses pasted recipes.
+Recipes modelled as algorithms. Mise en Code is a single-file React app with flowcharts, a timeline, a cooking mode with timers, a Modernist-style card view, a week planner and a shopping list. It syncs through Google Apps Script, and Import Pro (on Railway) parses pasted recipes.
 
 Live: https://jorcalde84.github.io/mise-en-code/
 
@@ -38,8 +38,12 @@ GitHub Pages serves the `main` branch as it is, so the `index.html` in this repo
 - A device also merges when it comes back online and when you switch back to the tab.
 - **Guests** can browse, plan and build a shopping list, but their changes stay on their own device.
 - **Status:** the dot on the menu button, top right, shows whether the device is synced, saving, offline or rejected. Hover over it, or open **Sync and settings**, to read the status.
-- **Brand-new, empty cloud:** a device won't write to a cloud it can't read yet. Open **Sync and settings** and choose **Push this device to the cloud** once to fill it.
-- **"Recipes set aside":** the first time a device syncs after this update, any recipe that exists only in that device's older saved copy isn't put back into the cloud. Usually that's because it was deleted on another device; the old version of the app dropped these too. The app keeps a copy, and **Sync and settings** shows **Restore** and **Discard** for it.
+- **Brand-new, empty cloud:** a device won't write to a cloud it can't read yet. Open **Sync and settings** and choose **Replace the cloud copy** once to fill it.
+- **"Recipes set aside":** the first time a device syncs after this update, any recipe that exists only in that device's older saved copy isn't put back into the cloud. Usually that's because it was deleted on another device; the old version of the app dropped these too. The app keeps a copy, and **Sync and settings** shows **Put back** and **Discard** for it.
+
+## What stays on each device
+
+These are never sent to the cloud: running timers and your place in a recipe, the bin (30 days), recently used items, what you told Tidy up to leave, the language, light or dark, spoon sizes and the write key. "Cooked" entries are part of the week plan, so they do sync.
 
 ## Design rules, for anyone changing the look
 
@@ -53,5 +57,5 @@ The colours, sizes and spacing live in the `:root` block at the top of `index.sr
 ## After publishing
 
 1. Open the app once on each device you use, so each one merges its saved copy with the cloud.
-2. Open **New → Paste a recipe**. The first line says whether the import service is online. If it isn't, check the Railway service, or enter the right address under **Sync and settings → Import Pro**.
+2. Open **New → Paste a recipe**. The first line says whether the import service is online. If it isn't, check the Railway service, or enter the right address under **Sync and settings → Import service**.
 3. Set your spoons under **Sync and settings → Spoons and cups**. The app starts at a 15 ml tablespoon and a 240 ml cup, as before. Australian spoons hold 20 ml.
