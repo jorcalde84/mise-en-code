@@ -27,6 +27,8 @@ WHO = {
     'punta de ganso al horno': '0c6w2t94', 'guacamole': '1cr49bn2', 'asado': 'n683blll', 'ensalada griega': 'pg08pxyl',
     'cochinita-pibil': 'p2ct0fje', 'steak tartare': '6j0d1nce', 'salmorejo': 'qhdmyz04', 'chimichurri': 'chim8sce',
 }
+# dishes whose recipe isn't written yet: the photo appears by itself on a recipe with this word in its name
+WAITING = {'sopaipilla'}
 # how to frame a picture, all from 0 to 1 (a picture that isn't here is framed on its centre):
 #   at     where the dish is: across, down
 #   open   what to centre when the card is open, if that is something else
@@ -94,6 +96,7 @@ LOOK = {
     'sofrito general para cocina chilena': dict(at=(.44, .5)),
     'cola de mono de la pao': dict(at=(.55, .56)),
     'scrambled eggs': dict(at=(.55, .47)),
+    'sopaipilla': dict(at=(.48, .5)),
 }
 HERE = pathlib.Path(__file__).resolve().parent
 OUT = HERE / 'photos'
@@ -169,7 +172,7 @@ def main(folder):
         if f.suffix.lower() not in ('.jpg', '.jpeg', '.png', '.webp'):
             continue
         base, number = re.match(r'(.*?)\s*(\d*)$', name).groups()
-        rid, look = WHO.get(base) or by_name.get(slug(base)), LOOK.get(name, {})
+        rid, look = WHO.get(base) or by_name.get(slug(base)) or (f'name:{base}' if base in WAITING else None), LOOK.get(name, {})
         if not rid:
             print('no recipe called:', f.name)
         elif look is None:
@@ -180,16 +183,16 @@ def main(folder):
             seen.add((rid, hashlib.sha1(f.read_bytes()).digest()))
             found.setdefault(rid, []).append((look.get('order', int(number or 1)), f, look))
     rows = []
-    for rid in recipes:
+    for rid in [*recipes, *(f'name:{w}' for w in sorted(WAITING))]:
         if rid in found:
             pictures = sorted(found[rid], key=lambda p: p[0])
-            key = rid if rid[0].isalpha() else json.dumps(rid)
+            key = rid if rid[0].isalpha() and ':' not in rid else json.dumps(rid)
             rows.append(f"  {key}: [{', '.join(prepare(f, look) for _, f, look in pictures)}]")
             print('ready:', ', '.join(f.name for _, f, _ in pictures))
     s, k = re.subn(r'const MEC_PHOTOS = \{.*?\n\};', lambda _: 'const MEC_PHOTOS = {\n' + ',\n'.join(rows) + '\n};', s, count=1, flags=re.S)
     assert k == 1, 'MEC_PHOTOS not found in index.src.html'
     src.write_text(s, encoding='utf-8')
-    print(sum(map(len, found.values())), 'photos of', len(rows), 'recipes in the table. Now run: node build.mjs')
+    print(sum(map(len, found.values())), 'photos of', len(rows), 'dishes in the table. Now run: node build.mjs')
 
 
 if __name__ == '__main__':

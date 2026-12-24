@@ -4138,6 +4138,8 @@ function MecImport({ t, lang, st, set, health, url, onRun, onImport, onBack, onC
    in order. x and y say where the dish is in the picture, u and v what to
    show when there is more room, if that is something else, r its shape (width ÷
    height), p a tiny blurred copy that stands in while the real one loads.
+   A photo whose recipe isn't written yet waits under "name:" and the dish:
+   it appears by itself on the first recipe with that word in its name.
    A photo of people has b instead: the area around their heads (left, top,
    right, bottom). They come first there, not the food.
    ═══════════════════════════════════════════════════════════════════════ */
@@ -4183,12 +4185,15 @@ const MEC_PHOTOS = {
   k6xt7hdf: [{ n: "cola-de-mono-de-la-pao-5fd9c5", w: 680, r: 0.665, x: 0.55, y: 0.56, p: "UklGRnIBAABXRUJQVlA4IGYBAABQCACdASocACoAPrVQm0qnJSIhsBVaqOAWiWwAnTLG+PC+c3ozctERrPosgn4bP/81QovxTbFUBgMaf1h8SDNN7O4tLjRThYLsYgAA/u9baRnTUg0+jT1ij8Z1HI4tM5T+QaJtjAJBrGwLT3GBZ7kOi+Yd/Ns9MQBQH+tXgfcWBqn7VjB/XjeS/alWkdzEbqYeGLaCWG+RX4x6nbbVGYzlFlGASy1vANaLH9fxKa7U64714ZI5ue5dr/+/qT+EekWSjcIXgOSl73aJHGZ04Kf31ndyrAgLjnJ9xb28Bo3V/FMctsrQ+2Wd/+zaPJqP3uHVAFbE0+dEN3jlw6/1TaSprgdM5MlBeYAMATbf/kfXivuNlmBudwW+D+4f1jbQrtOBygOG3m8WNlI2ENFVqcLp1jLr1U9WXZCjuA/shobN7MbsvwZ92ATNpZdSAT64LXQaos6Icz5uOfbkHhHy0y9JGTxjvwAA" }],
   "6j0d1nce": [{ n: "steak-tartare-b9afd7", w: 1280, r: 1.333, x: 0.5, y: 0.42, p: "UklGRpYAAABXRUJQVlA4IIoAAADwBACdASocABUAPrVOo0unJCMhqAqo4BaJQBdgAiOH1GOJc+GEM88T1zjZq0oifAAA/vkXGRg+ATDW2aMS/xKleYnrBSYNGoqYmxNW0lD9SsC2EStDo+ncLAS6Ll6OI97+3jJuVAQcufXu/+eFc7D1rMyJVlL4ckI+d7ixFrLFdqU5qAM2Ch4AAAA=" }, { n: "steak-tartare-2-201cba", w: 1280, r: 1.333, b: [0.09, 0.055, 1.0, 0.35], p: "UklGRvAAAABXRUJQVlA4IOQAAADQBQCdASocABUAPrVOoUwnJCMiKAqo4BaJYgCdIMm7GYyzdACxoyrI/wtQPVl2LsIbRwfWtCgAAPlTClJn50cqrA4sOjZt+vZ+Od8p40SYoCP2N1C8dbCeJtqWwfupqIzzqlQ1hSFtZ2vHbNcK/DVm/N+F2ScDtJjO4uwYmey/wuPG6Q+XUP9Vz3zDy912PLj1qFIGAl/Z53OoD5F8ezmZbpb0+fy2kf4r2VgT+PspyIXG5vnYV+IROJBWYhGCIa/t6UbfxjRuhIUualFDCf7/n3eWNmdrlxCuqUK6XD/Qr9AAAAA=" }],
   qhdmyz04: [{ n: "salmorejo-2f3dfa", w: 1280, r: 1.635, x: 0.5, y: 0.44, p: "UklGRo4AAABXRUJQVlA4IIIAAAAQBQCdASocABEAPq1GmUmmI6IhMAwAwBWJZgBTAAeiIQpel8pEv92YE1AY2/veSYIAAP736ZosPxUsWrGBh1CQ/7T5S/Ofs3bewmEPSW9I1/T0elYKteGYrruUrcIStRXqEspUJelGaRP4iwqAIuIUF7DgFVBten//Zc15gvwbTQAA" }],
-  chim8sce: [{ n: "chimichurri-7f4960", w: 1160, r: 1.0, x: 0.45, y: 0.5, p: "UklGRv4AAABXRUJQVlA4IPIAAAAQBgCdASocABwAPrVKnkonJCKhsAgA4BaJZgCdIL/DA4Php+XnyoBfaswSW+G4VJ3BbfQt50+iiAAA/vTchGs0myuZyZcs5K2TU08m/uI73Hdeh1qIuSrVVpOLyBnNOJnP29Y4U0frp7+vz3a1bKBRoA/ymTSjbnSYsM2LA9QRJQM6aLuV44QrjLHNkIyFdGRopFqj9PcuPVvPf+n+1y38KC1rrFCBry0SyHr+pp/pUSJJdYk9aELiRddNBLaUz0zhOB0pFgvShXCKu5RrdmikzXSjV74fSbMXD8J4+pVIPbHAnOvAh0L24NhdX6fWmQAAAA==" }]
+  chim8sce: [{ n: "chimichurri-7f4960", w: 1160, r: 1.0, x: 0.45, y: 0.5, p: "UklGRv4AAABXRUJQVlA4IPIAAAAQBgCdASocABwAPrVKnkonJCKhsAgA4BaJZgCdIL/DA4Php+XnyoBfaswSW+G4VJ3BbfQt50+iiAAA/vTchGs0myuZyZcs5K2TU08m/uI73Hdeh1qIuSrVVpOLyBnNOJnP29Y4U0frp7+vz3a1bKBRoA/ymTSjbnSYsM2LA9QRJQM6aLuV44QrjLHNkIyFdGRopFqj9PcuPVvPf+n+1y38KC1rrFCBry0SyHr+pp/pUSJJdYk9aELiRddNBLaUz0zhOB0pFgvShXCKu5RrdmikzXSjV74fSbMXD8J4+pVIPbHAnOvAh0L24NhdX6fWmQAAAA==" }],
+  "name:sopaipilla": [{ n: "sopaipilla-5e0a28", w: 680, r: 1.0, x: 0.48, y: 0.5, p: "UklGRv4AAABXRUJQVlA4IPIAAACwBgCdASocABwAPrVSoUynJKMiKAqo4BaJbACxJUEGdxQOAACVN+ryqXH7PQp74/NeK771I+RqTsmQhmi28AD+/m7h7CTEM925i4Ya5/Zca93UxZrIBjZSuQB8NBqD9LlBByF1N0Jvnce6a39y2GqCebqiO0zJgbZHhuMQcxVCtA39/Br1qQsBEnp16igN8mhnueyfe5tDdBiPWqJMS3KTOOGrGDU2wrCUd8585ntu7rB9+Squb/LFOhrfjKHibmUjn4VQ1v/jXqslmpKyUMRVEjq0IIndWqIyEOKZFroHUh2rrr8VOd9feT91dlCwDHPwAA==" }]
 };
 const _mecPicIn = new Set(), _mecPicBad = new Set(), _mecPicAt = new Map(), _mecPicSets = new Map();
 /* The photos that can be shown. The same list comes back every time, until one turns out to be missing. */
+const mecPhotoWait = Object.keys(MEC_PHOTOS).filter(k => k.startsWith("name:")).map(k => [new RegExp("\\b" + k.slice(5) + "s?\\b"), MEC_PHOTOS[k]]);
+const mecPhotoByName = (r) => { const n = (r.name || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase(), x = mecPhotoWait.find(([w]) => w.test(n)); return x && x[1]; };
 const mecPhotos = (r) => {
-  const all = r && MEC_PHOTOS[r.id]; if (!all) return null; if (!all.some(p => _mecPicBad.has(p.n))) return all;
+  const all = r && (MEC_PHOTOS[r.id] || mecPhotoByName(r)); if (!all) return null; if (!all.some(p => _mecPicBad.has(p.n))) return all;
   const key = r.id + "/" + _mecPicBad.size; if (!_mecPicSets.has(key)) _mecPicSets.set(key, all.filter(p => !_mecPicBad.has(p.n)));
   const l = _mecPicSets.get(key); return l.length ? l : null;
 };

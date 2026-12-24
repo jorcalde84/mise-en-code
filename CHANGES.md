@@ -1,3 +1,9 @@
+# Changes: a photo that waits for its recipe (25 December 2026)
+
+- **The sopaipilla photo is in.** There is no recipe for it yet, so it waits, and appears by itself on any recipe with "sopaipilla" or "sopaipillas" in its name, as soon as that recipe is created.
+
+---
+
 # Changes: photos of people (25 December 2026)
 
 - **Photos of people are framed on the people.** The app keeps every head in view and above the words, on cards and on recipe pages, at any screen size. The food fades in below.

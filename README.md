@@ -41,6 +41,8 @@ node build.mjs
 
 The script frames a new picture on its centre. If the dish sits elsewhere, say where in the second list in `photos.py`, which can also crop a picture or leave it out. For a picture of people, give the area around their heads there, and the app frames them first.
 
+If the recipe isn't written yet, add its word to `WAITING` in `photos.py`. The photo then appears by itself on the first recipe with that word in its name.
+
 This repo and the site are public, and a picture stays in the repo's history even after it is removed. Only add pictures you took or are allowed to publish, and check who is in them.
 
 ## How sync works now
