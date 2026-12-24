@@ -25,7 +25,7 @@ This release adds what happens after a recipe is written: cooking it, timing it,
 ## Recipe page
 
 - **What the recipe yields** now sits beside the servings and follows them. If an ingredient that matters has no known weight, such as one green papaya, the figure is left out there and the card says what is missing.
-- **Long notes fold.** On a laptop, the first step now shows without scrolling on all 57 recipes. The Italian meringue used to start 3,900 pixels down the page.
+- **Long notes fold.** On a laptop, or an iPad held sideways, the first step now shows without scrolling on all 57 recipes. The Italian meringue used to start 3,900 pixels down the page.
 - Eggs with no stated size are weighed as large ones. The Scrambled Eggs used to count as 45 g, because the eggs were missing.
 
 ## Modernist card
