@@ -26,8 +26,9 @@ WHO = {
     'salmon con sesamo y soya': 'n0eiy408', 'sopa de zapallo': 'yf14n03s', 'boeuf-bourguignon': 'a19dpv7t',
     'punta de ganso al horno': '0c6w2t94', 'guacamole': '1cr49bn2', 'asado': 'n683blll', 'ensalada griega': 'pg08pxyl',
     'cochinita-pibil': 'p2ct0fje', 'steak tartare': '6j0d1nce', 'salmorejo': 'qhdmyz04', 'chimichurri': 'chim8sce',
+    'salmorejo de tomates': '0fdv137h', 'purée de pommes de terre': 'lcf7a83y',
 }
-# dishes whose recipe isn't written yet: the photo appears by itself on a recipe with this word in its name
+# dishes without a fixed recipe: the photo appears by itself on any recipe with this word in its name
 WAITING = {'sopaipilla'}
 # how to frame a picture, all from 0 to 1 (a picture that isn't here is framed on its centre):
 #   at     where the dish is: across, down
@@ -97,6 +98,21 @@ LOOK = {
     'cola de mono de la pao': dict(at=(.55, .56)),
     'scrambled eggs': dict(at=(.55, .47)),
     'sopaipilla': dict(at=(.48, .5)),
+    'stir-fried minced beef with chillies and holy basil': dict(at=(.5, .5)),
+    'noodle soup with chicken (phở gà)': dict(at=(.66, .48)),
+    'stir-fried lemongrass beef with noodles (bún bò xào)': dict(at=(.53, .51)),
+    'green papaya salad (nộm đu đủ xanh)': dict(at=(.49, .49)),
+    'lentejas': dict(at=(.62, .63)),
+    'papas doradas con romero': dict(at=(.5, .52)),
+    'ensalada de atún': dict(at=(.5, .42)),
+    'tortilla de porotos verdes': dict(at=(.48, .62)),
+    'pescado blanco meuniere': dict(at=(.48, .49)),
+    'mix de pimentones para tacos': dict(at=(.5, .47)),
+    'purée de pommes de terre': dict(at=(.5, .47)),
+    'tacos tex-mex': dict(at=(.43, .53)),
+    'calzones rotos': dict(at=(.5, .47)),
+    'quiche lorraine': dict(at=(.5, .47)),
+    'salmorejo de tomates': dict(at=(.51, .54)),
 }
 HERE = pathlib.Path(__file__).resolve().parent
 OUT = HERE / 'photos'
@@ -166,13 +182,14 @@ def main(folder):
     # the recipes the app comes with, in their order
     recipes = {rid: slug(json.loads(f'"{name}"')) for rid, name in re.findall(r'"recipeId":\s*"([a-z0-9]{8})",\s*"recipeName":\s*"((?:[^"\\]|\\.)*)"', s)}
     by_name = {name: rid for rid, name in recipes.items()}
+    who, looks = ({slug(k): v for k, v in table.items()} for table in (WHO, LOOK))   # accents and punctuation don't matter
     found, seen = {}, set()
     for f in sorted(pathlib.Path(folder).rglob('*')):
         name = f.stem.lower().strip()
         if f.suffix.lower() not in ('.jpg', '.jpeg', '.png', '.webp'):
             continue
         base, number = re.match(r'(.*?)\s*(\d*)$', name).groups()
-        rid, look = WHO.get(base) or by_name.get(slug(base)) or (f'name:{base}' if base in WAITING else None), LOOK.get(name, {})
+        rid, look = who.get(slug(base)) or by_name.get(slug(base)) or (f'name:{base}' if base in WAITING else None), looks.get(slug(name), {})
         if not rid:
             print('no recipe called:', f.name)
         elif look is None:

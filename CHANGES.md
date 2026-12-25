@@ -1,3 +1,13 @@
+# Changes: every recipe has its photo, and they change by themselves (25 December 2026)
+
+- **All 58 recipes show their dish.** The last fifteen are in: Calzones Rotos, Ensalada de Atún, Green Papaya Salad, Lentejas, Mix de Pimentones para Tacos, Noodle Soup with Chicken, Papas doradas con romero, Pescado blanco meuniere, Purée de Pommes de Terre, Quiche Lorraine, Salmorejo de Tomate, Stir-Fried Lemongrass Beef with Noodles, Stir-Fried Minced Beef with Chillies and Holy Basil, Tacos Tex-Mex and Tortilla de Porotos verdes. That makes 72 photos.
+- **On a recipe's page, the photos follow one another by themselves**, about every five seconds, with no need to point at them. It works the same on a phone.
+- **They stop when they should:** while the photo is out of view, in a tab behind another one, or with a finger on it. The small counter in the corner is now also a button that pauses them. With "reduce motion" on, nothing plays by itself.
+- A click, a tap or a swipe still shows the next one.
+- `photos.py` finds a recipe by its name whether or not the accents match.
+
+---
+
 # Changes: paste a recipe, and the last of the plan (25 December 2026)
 
 - **The sopaipillas are in, with their photo.** The recipe had been saved on one device only, because the copy in the cloud had no room left. It now comes with the app, so everyone sees it. A newer copy of it, or a deletion, always wins.
