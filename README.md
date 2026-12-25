@@ -1,6 +1,6 @@
 # Mise en Code
 
-Recipes modelled as algorithms. Mise en Code is a single-file React app with flowcharts, a timeline, a cooking mode with timers, a Modernist-style card view, a week planner and a shopping list. It syncs through Google Apps Script, and Import Pro (on Railway) parses pasted recipes.
+Recipes modelled as algorithms. Mise en Code is a single-file React app with flowcharts, a timeline, a cooking mode with timers, a Modernist-style card view, a week planner and a shopping list. It syncs through Google Apps Script, and it reads pasted recipes by itself, on the device.
 
 Live: https://jorcalde84.github.io/mise-en-code/
 
@@ -62,6 +62,16 @@ This repo and the site are public, and a picture stays in the repo's history eve
 
 These are never sent to the cloud: running timers and your place in a recipe, the bin (30 days), recently used items, what you told Tidy up to leave, the language, light or dark, spoon sizes and the write key. "Cooked" entries are part of the week plan, so they do sync.
 
+## How a pasted recipe is read
+
+`mecReadRecipe` in `index.src.html` does it, without a service. It works in English, Spanish and French.
+
+- The text is cut into title, servings, ingredients, method and notes. Headings help but aren't needed, and web-page clutter is skipped.
+- A step is a sentence that does something. It keeps its words, and gets the methods, time, temperature, tool and heat found in them.
+- Each ingredient goes to the first step that names it. If none does, the app says so.
+- "Meanwhile" gets a lane of its own, an oven that warms up too, and so do sections such as "For the sauce".
+- The word lists are near the function: `MEC_VERBS` for methods, `MEC_PHRASES` for turns of phrase, `MEC_TOOL_SAY` for tools. `MEC_KIN` holds other names for ingredients, so "cilantro" finds fresh coriander.
+
 ## Design rules, for anyone changing the look
 
 The colours, sizes and spacing live in the `:root` block at the top of `index.src.html`.
@@ -69,10 +79,11 @@ The colours, sizes and spacing live in the `:root` block at the top of `index.sr
 - **Colour means heat.** Blue is cold (10 °C and below), yellow is gentle (40–95 °C, low to medium-low), orange is hot (96–189 °C, medium to medium-high) and red is fierce (190 °C and above, high). Green is for buttons and for what is selected, amber marks something missing or unsaved, and red text means delete.
 - **One typeface, nine sizes.** Archivo at 12, 13, 14, 16, 18, 22, 28, 36 and 44 px. What you cook or shop from is 16 px or larger, dropping to 14 px only when many lanes share a narrow screen. 12 to 14 px is otherwise for labels.
 - **Amounts are shown as you wrote them.** A converted weight always carries "≈". A pinch, a dash and "to taste" never become grams. An unknown weight is left blank, never 0.
+- **Made for fingers too.** On a touch screen every control is at least 40 px, by growing or by a larger area around it.
 - **One drawing.** The recipe page and the builder draw the same algorithm with the same code (`MecGraph`), so what you build is what you cook from.
 
 ## After publishing
 
 1. Open the app once on each device you use, so each one merges its saved copy with the cloud.
-2. Open **New → Paste a recipe**. The first line says whether the import service is online. If it isn't, check the Railway service, or enter the right address under **Sync and settings → Import service**.
+2. Try **New → Paste a recipe** with a recipe from a message or a web page. The device reads it, with or without a connection. If you run an import service of your own, enter its address under **Sync and settings → Import service**, and it is used whenever it answers.
 3. Set your spoons under **Sync and settings → Spoons and cups**. The app starts at a 15 ml tablespoon and a 240 ml cup, as before. Australian spoons hold 20 ml.

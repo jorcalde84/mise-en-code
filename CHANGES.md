@@ -1,3 +1,19 @@
+# Changes: paste a recipe, and the last of the plan (25 December 2026)
+
+- **Paste a recipe works by itself, on the device.** Copy a recipe from a message, a web page or a document, in English, Spanish or French, and choose **New → Paste a recipe**. Every step gets its methods, time, temperature and tool, and every ingredient goes to the step that uses it. Nothing is sent anywhere, and it works offline.
+- **What runs at the same time gets its own lane:** "meanwhile", an oven that warms up, and sections such as "For the sauce", joined where they meet.
+- **It says what it wasn't sure about**, such as an ingredient without an amount or one the method never names. The recipe is saved as a draft and opens in the builder.
+- **On a phone, + in the top bar pastes a recipe.** Until now a phone couldn't add one.
+- The import service on Railway is gone, so its address is no longer in the app. You can still enter one of your own.
+- **69 ingredients that showed in English now have Spanish and French names**, and 500 other names find what the library calls something else: "zapallo italiano", "baking soda", "carne picada". Seven everyday ingredients are new: canned tomatoes, raisins, capers, hazelnuts, manjar, merkén and curry powder.
+- **On a tablet, everything is big enough for a finger.** On 40 screens, 710 controls were under 40 px. Now 27 are, most of them short bars in the timeline.
+- **The builder fits an iPad held upright.** The Publish button used to be cut off.
+- **For screen readers:** every screen has a main region and headings in order, and menus and step cards say what they are.
+- **The copy in the cloud is lighter.** It leaves out the Modernist cards that come with the app, and says so when a save doesn't get through, with what to do.
+- Long lists of methods wrap instead of ending in "…", recipes without a day all show in the plan, and corners follow one scale.
+
+---
+
 # Changes: photos that try again (25 December 2026)
 
 - **A photo that fails to load is asked for again**, three times over about ten seconds, while its blurred copy stands in. Before, one failure hid it until the page was refreshed.
