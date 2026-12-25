@@ -1,3 +1,10 @@
+# Changes: photos that try again (25 December 2026)
+
+- **A photo that fails to load is asked for again**, three times over about ten seconds, while its blurred copy stands in. Before, one failure hid it until the page was refreshed.
+- If it still can't be loaded, the card shows its timeline as before. The photo gets another chance when the connection returns, or when you come back to the page.
+
+---
+
 # Changes: a photo that waits for its recipe (25 December 2026)
 
 - **The sopaipilla photo is in.** There is no recipe for it yet, so it waits, and appears by itself on any recipe with "sopaipilla" or "sopaipillas" in its name, as soon as that recipe is created.

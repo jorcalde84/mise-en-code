@@ -4203,7 +4203,14 @@ const mecPicBlur = (p) => ({ backgroundImage: `url(data:image/webp;base64,${p.p}
 
 /* The picture itself, over its blurred stand-in. If it can't be found, it leaves the list.
    It fades in only when it arrives late, in front of someone. Further down the page it is simply
-   there, because every change of state costs a frame while scrolling. */
+   there, because every change of state costs a frame while scrolling.
+   A photo that fails is asked for again after each of these waits (ms), and only then given up. When the
+   connection returns, or the person comes back to the page, those given up get another chance. */
+const MEC_AGAIN = [700, 2500, 7000];
+const useMecPicBack = (redraw) => useEffect(() => {
+  const go = () => { if (!_mecPicBad.size || document.hidden || navigator.onLine === false) return; _mecPicBad.clear(); _mecPicSets.clear(); redraw(); };
+  window.addEventListener("online", go); document.addEventListener("visibilitychange", go); return () => { window.removeEventListener("online", go); document.removeEventListener("visibilitychange", go); };
+}, []);
 let _mecPicEye = null;
 const mecPicWatch = (e) => {
   if (typeof IntersectionObserver === "undefined") return;
@@ -4211,13 +4218,15 @@ const mecPicWatch = (e) => {
   _mecPicEye.observe(e); return () => _mecPicEye.unobserve(e);
 };
 function MecPic({ p, sizes, alt = "", soon, at, onIn, onBad }) {
-  const ref = useRef(null), cb = useRef(null), born = useRef(0), [on, setOn] = useState(!soon || _mecPicIn.has(p.n) ? " is-on" : ""); cb.current = onIn;
+  const ref = useRef(null), cb = useRef(null), born = useRef(0), wait = useRef(0), [tries, setTries] = useState(0), [on, setOn] = useState(!soon || _mecPicIn.has(p.n) ? " is-on" : ""); cb.current = onIn;
   const seen = () => {
     const e = ref.current, ok = () => { _mecPicIn.add(p.n); const late = e && (e.classList.contains("is-wait") || performance.now() - born.current > 150); setOn(o => (o && !(e && e.classList.contains("is-wait")) ? o : late ? " is-on is-late" : " is-on")); if (cb.current) cb.current(p); };
     if (cb.current && e && e.decode && !_mecPicIn.has(p.n)) e.decode().then(ok, ok); else ok();
   };
-  useLayoutEffect(() => { born.current = performance.now(); const e = ref.current; if (e && e.complete && e.naturalWidth) seen(); else if (e && !soon) return mecPicWatch(e); }, [p]);
-  return <img ref={ref} className={"m-pic" + on} src={`photos/${p.n}-720.webp`} srcSet={p.w > 720 ? `photos/${p.n}-720.webp 720w, photos/${p.n}-1280.webp ${p.w}w${p.b ? `, photos/${p.n}-1920.webp 1920w` : ""}` : undefined} sizes={p.w > 720 ? sizes : undefined} alt={alt} loading={soon ? "eager" : "lazy"} decoding="async" draggable={false} style={at ? { objectPosition: mecPicFocus(p) } : undefined} onLoad={seen} onError={() => { _mecPicBad.add(p.n); if (onBad) onBad(); }}/>;
+  useLayoutEffect(() => { born.current = performance.now(); const e = ref.current; if (e && e.complete && e.naturalWidth) seen(); else if (e && !soon) return mecPicWatch(e); }, [p, tries]);
+  useEffect(() => () => clearTimeout(wait.current), [p]);
+  const failed = () => { if (tries < MEC_AGAIN.length) { setOn(""); clearTimeout(wait.current); wait.current = setTimeout(() => setTries(tries + 1), MEC_AGAIN[tries]); return; } _mecPicBad.add(p.n); if (onBad) onBad(); };
+  return <img key={tries} ref={ref} className={"m-pic" + on} src={`photos/${p.n}-720.webp`} srcSet={p.w > 720 ? `photos/${p.n}-720.webp 720w, photos/${p.n}-1280.webp ${p.w}w${p.b ? `, photos/${p.n}-1920.webp 1920w` : ""}` : undefined} sizes={p.w > 720 ? sizes : undefined} alt={alt} loading={soon ? "eager" : "lazy"} decoding="async" draggable={false} style={at ? { objectPosition: mecPicFocus(p) } : undefined} onLoad={seen} onError={failed}/>;
 }
 
 /* A photo of people is as large as lets all their heads fit the clear part of
@@ -4380,7 +4389,7 @@ let _mecLibY = 0, _mecLastOpen = null, _mecLibF = { cat: "all", on: [], tag: "" 
 const _mecNeeds = new WeakMap(), mecNeeds = (r) => { if (!_mecNeeds.has(r)) _mecNeeds.set(r, mecIssues(r, T.en, "en").length); return _mecNeeds.get(r); };
 
 function BrV({ rs, all, sr, sSr, oO, oE, oC, oD, oDup, wpAddSlot, t, lang, isAdmin, isMobile, markedForReview, onClearFlags, cookLog, own, onTool }) {
-  const [cat, setCat] = useState(_mecLibF.cat), [on, setOn] = useState(_mecLibF.on), [tag, setTag] = useState(_mecLibF.tag), [sort, setSortState] = useState(() => mecStore.get("mise_en_code_sort", "added")), [flag, setFlag] = useState(false), [tidyN, setTidyN] = useState(0), [, miss] = useState(0);
+  const [cat, setCat] = useState(_mecLibF.cat), [on, setOn] = useState(_mecLibF.on), [tag, setTag] = useState(_mecLibF.tag), [sort, setSortState] = useState(() => mecStore.get("mise_en_code_sort", "added")), [flag, setFlag] = useState(false), [tidyN, setTidyN] = useState(0), [, miss] = useState(0); useMecPicBack(() => miss(n => n + 1));
   const flags = useMemo(() => new Set(markedForReview || []), [markedForReview]), nFlag = rs.filter(r => flags.has(r.id)).length, setSort = (v) => { setSortState(v); mecStore.set("mise_en_code_sort", v); };
   useEffect(() => { _mecLibF = { cat, on, tag }; }, [cat, on, tag]);
   useLayoutEffect(() => { window.scrollTo(0, _mecLibY); const f = () => { _mecLibY = window.scrollY; }; window.addEventListener("scroll", f, { passive: true }); return () => window.removeEventListener("scroll", f); }, []);
@@ -6447,7 +6456,7 @@ function VwV({ r: rc, oB, oE, t, lib, tl: tLib, lang, isAdmin, isMobile, paramet
   };
   const flip = (k, v, set) => { set(v); mecStore.set(k, v); };
   const back = () => mecGo(oB), plan = () => wpAddSlot && wpAddSlot(rc, sv), cook = () => { mecBell(); onCook(rc, sv); }, cookW = cookAt ? t.cookOn(Math.min(cookAt.i + 1, model.steps)) : t.cookW;
-  const [, miss] = useState(0);
+  const [, miss] = useState(0); useMecPicBack(() => miss(n => n + 1));
   const makes = hasCard && card.mc.yield && card.mc.yield.value && !(card.mc.yield.without || []).length ? card.mc.yield.value * sv / base : 0;
   const facts = <div className="m-facts">
     <div className="m-fact"><span>{t.serves}{sv !== base && ", " + t.scaledFrom(base)}</span><MecStepper v={sv} set={sSv} label={t.serves}/></div>
