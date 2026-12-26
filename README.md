@@ -48,7 +48,7 @@ This repo and the site are public, and a picture stays in the repo's history eve
 ## How sync works now
 
 - **Every device saves to itself first**, instantly. Nothing is lost if the network drops.
-- **Only the admin writes to the cloud.** A device writes only after it has read the cloud copy successfully, and it merges the two copies rather than overwriting:
+- **Only the admin writes to the cloud**, and signs in with the write key, which the cloud checks. A device writes only after it has read the cloud copy successfully, and it merges the two copies rather than overwriting:
   - Recipes merge one by one, and the newest edit wins.
   - A deletion is remembered for a year, so an old copy can't bring the recipe back.
   - The week plan, saved plans, cards, custom libraries and favourites each come whole from whichever side changed them last.

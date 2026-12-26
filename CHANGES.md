@@ -11,6 +11,7 @@
 - Your own ingredients that repeat one of the app's appear once in the lists, and in the right aisle of the shopping list.
 - The typos in the recipes no longer show, so "Tidy up" went from about 70 findings to 17.
 - Reloading the page no longer says that the recipe is open in another tab.
+- **You sign in with your write key, and with nothing else.** The cloud checks it. The dialog says where to find the key, and what to do when it doesn't work.
 
 ---
 
