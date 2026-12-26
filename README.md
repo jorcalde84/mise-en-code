@@ -72,6 +72,12 @@ These are never sent to the cloud: running timers and your place in a recipe, th
 - "Meanwhile" gets a lane of its own, an oven that warms up too, and so do sections such as "For the sauce".
 - The word lists are near the function: `MEC_VERBS` for methods, `MEC_PHRASES` for turns of phrase, `MEC_TOOL_SAY` for tools. `MEC_KIN` holds other names for ingredients, so "cilantro" finds fresh coriander.
 
+## Three languages
+
+The names of ingredients, tools and methods, and every text of the recipes that came with the app, sit in the page as data (`<script id="mec-words">`): `n` names, `s` texts, `r` recipe names, `t` tags, each as `[English, Spanish, French]`. An empty place means the original is the right one. A text is found by what it says, so recipes keep the words they were written with.
+
+`mecIn(recipe, lang)` gives a screen the recipe in one language. Saving, times, weights and the science notes always read the original (`mecRaw`). A text changed in the builder keeps its versions with the recipe: `tr.fr.title`, and `tr.ck.title` when one language is newer than the others.
+
 ## Design rules, for anyone changing the look
 
 The colours, sizes and spacing live in the `:root` block at the top of `index.src.html`.

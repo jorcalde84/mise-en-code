@@ -1,3 +1,19 @@
+# Changes: English, Spanish and French, all the way down (26 December 2026)
+
+- **Everything changes with the language, not only the buttons.** Recipe names, descriptions, notes, lanes, step titles and instructions of all 58 recipes now exist in English, Spanish and French: 1,148 texts. "Cazuela en Cocción Lenta" is "Slow-Cooked Cazuela (Chilean Beef Stew)" in English and "Cazuela mijotée (pot-au-feu chilien)" in French.
+- **One name for one thing.** Every ingredient, tool, method, category, unit and tool setting has its three names, the same in recipes, builder, plan, shopping list, Modernist card, Cook Mode and print. English is Australian (capsicum, coriander, mince), Spanish is Chilean (pimentón, zapallo, porotos, polvos de hornear).
+- **Names that were wrong are right:** buttermilk was "suero de leche" (whey), short ribs were "huesos cortos", the stove was an "estufa" (a heater), and French called two different pots "casserole".
+- **The builder speaks the language on screen** in every field, list and menu. What you type goes to that language only; the other two stay and are marked as older. A figure changed in one language, such as 180 °C to 170 °C, changes in all three.
+- **Languages, in the builder's top bar,** shows what a new or edited recipe still needs in the other languages. In Chrome and Edge on a computer the browser can write a first version, with this kitchen's words. "Tidy up" lists the recipes that are waiting.
+- **The search understands the three languages:** coriandre, coriander and cilantro find the same recipes. Recipes with that name come first.
+- Spanish and French write 1,25 kg, and French 12 %.
+- The builder now notices every unsaved change. Until now a new description, note, tag or method alone still said "Saved".
+- Your own ingredients that repeat one of the app's appear once in the lists, and in the right aisle of the shopping list.
+- The typos in the recipes no longer show, so "Tidy up" went from about 70 findings to 17.
+- Reloading the page no longer says that the recipe is open in another tab.
+
+---
+
 # Changes: every recipe has its photo, and they change by themselves (26 December 2026)
 
 - **All 58 recipes show their dish.** The last fifteen are in: Calzones Rotos, Ensalada de Atún, Green Papaya Salad, Lentejas, Mix de Pimentones para Tacos, Noodle Soup with Chicken, Papas doradas con romero, Pescado blanco meuniere, Purée de Pommes de Terre, Quiche Lorraine, Salmorejo de Tomate, Stir-Fried Lemongrass Beef with Noodles, Stir-Fried Minced Beef with Chillies and Holy Basil, Tacos Tex-Mex and Tortilla de Porotos verdes. That makes 72 photos.
